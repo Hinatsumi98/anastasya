@@ -1,0 +1,38 @@
+{
+    "dark": {
+        "term0"   : "#0B0F19",
+        "term1"   : "#E05A73",
+        "term2"   : "#72C9B8",
+        "term3"   : "#DEC28B",
+        "term4"   : "#78B9F5",
+        "term5"   : "#C19AE0",
+        "term6"   : "#89E0F0",
+        "term7"   : "#D9E6F5",
+        "term8"   : "#485978",
+        "term9"   : "#FF7A93",
+        "term10"  : "#92E6D5",
+        "term11"  : "#F2DAA8",
+        "term12"  : "#9BD4FF",
+        "term13"  : "#D8B8F2",
+        "term14"  : "#B0F0FF",
+        "term15"  : "#F2F8FF"
+    },
+    "light": {
+        "term0"   : "#F1F6FC",
+        "term1"   : "#B83350",
+        "term2"   : "#227A6C",
+        "term3"   : "#94702B",
+        "term4"   : "#2265A3",
+        "term5"   : "#7B4BA3",
+        "term6"   : "#1D7F94",
+        "term7"   : "#162033",
+        "term8"   : "#5E7191",
+        "term9"   : "#D93D5E",
+        "term10"  : "#2A9483",
+        "term11"  : "#AD8434",
+        "term12"  : "#2F7DC4",
+        "term13"  : "#945EC2",
+        "term14"  : "#249AB3",
+        "term15"  : "#0B0F19"
+    }
+}
