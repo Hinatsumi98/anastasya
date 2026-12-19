@@ -1,0 +1,25 @@
+{
+  "name": "Anastasya Cryo",
+  "author": "Hinatsumi98",
+  "version": "1.0",
+  "theme": {
+    "background": "#0b0f19",
+    "foreground": "#e6effa",
+    "accent": "#9bd4ff",
+    "secondaryAccent": "#d4b3e8",
+    "surface": "#101624",
+    "surfaceAlt": "#151d2f",
+    "border": "rgba(155, 212, 255, 0.24)",
+    "radius": 12
+  },
+  "layout": {
+    "bookmarkBorderRadius": 12,
+    "groupBorderRadius": 14,
+    "searchBorderRadius": 12,
+    "header": true,
+    "bookmarks": true,
+    "search": true,
+    "weather": false
+  },
+  "customCss": "/* Anastasya Cryo NightTab overrides */\nbody { background: #0b0f19; color: #e6effa; }\n.bookmark, .group, .search-bar { border-radius: 12px; border: 1px solid rgba(155, 212, 255, 0.22); }\n"
+}

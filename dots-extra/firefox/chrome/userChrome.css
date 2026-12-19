@@ -1,4 +1,4 @@
-/* Anastasya Cryo / Snezhnaya — Popups, Bookmark Folders, App Menu & Chrome */
+/* Anastasya Cryo / Snezhnaya — Full Firefox UI Theme (Rounded, No Excess Borders) */
 :root {
   --anastasya-bg: #0b0f19;
   --anastasya-abyss: #07090f;
@@ -6,7 +6,7 @@
   --anastasya-surface-alt: #151d2f;
   --anastasya-surface-hi: #1c273d;
   --anastasya-cryo: #9bd4ff;
-  --anastasya-cryo-dim: rgba(155, 212, 255, 0.24);
+  --anastasya-cryo-dim: rgba(155, 212, 255, 0.22);
   --anastasya-cryo-soft: rgba(155, 212, 255, 0.12);
   --anastasya-amethyst: #d4b3e8;
   --anastasya-fg: #e6effa;
@@ -23,7 +23,7 @@
   --toolbar-field-focus-background-color: #151d2f !important;
   --toolbar-field-color: #e6effa !important;
   --toolbar-field-focus-color: #e6effa !important;
-  --toolbar-field-border-color: rgba(155, 212, 255, 0.20) !important;
+  --toolbar-field-border-color: transparent !important;
   --toolbar-field-focus-border-color: #9bd4ff !important;
   --toolbarbutton-hover-background: rgba(155, 212, 255, 0.12) !important;
   --toolbarbutton-active-background: rgba(155, 212, 255, 0.22) !important;
@@ -33,10 +33,10 @@
   --tab-line-color: #9bd4ff !important;
   --arrowpanel-background: #101624 !important;
   --arrowpanel-color: #e6effa !important;
-  --arrowpanel-border-color: rgba(155, 212, 255, 0.30) !important;
+  --arrowpanel-border-color: rgba(155, 212, 255, 0.24) !important;
   --panel-background: #101624 !important;
   --panel-color: #e6effa !important;
-  --panel-border-color: rgba(155, 212, 255, 0.30) !important;
+  --panel-border-color: rgba(155, 212, 255, 0.24) !important;
   --autocomplete-popup-background: #101624 !important;
   --autocomplete-popup-color: #e6effa !important;
   --autocomplete-popup-highlight-background: #123a5c !important;
@@ -48,13 +48,13 @@
   --lwt-sidebar-text-color: #e6effa !important;
   --sidebar-background-color: #07090f !important;
   --sidebar-text-color: #e6effa !important;
-  --sidebar-border-color: rgba(155, 212, 255, 0.20) !important;
+  --sidebar-border-color: transparent !important;
   --focus-outline-color: #9bd4ff !important;
   --in-content-accent-color: #9bd4ff !important;
-  --chrome-content-separator-color: rgba(155, 212, 255, 0.20) !important;
+  --chrome-content-separator-color: rgba(155, 212, 255, 0.14) !important;
 }
 
-/* Main window, toolbars, bookmarks bar */
+/* Main window, toolbars, bookmarks bar — single clean bottom border */
 #main-window,
 #navigator-toolbox,
 #TabsToolbar,
@@ -62,11 +62,12 @@
 #PersonalToolbar {
   background-color: var(--anastasya-abyss) !important;
   color: var(--anastasya-fg) !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 #nav-bar {
   background-color: var(--anastasya-bg) !important;
-  border-bottom: 1px solid rgba(155, 212, 255, 0.14) !important;
 }
 
 #PersonalToolbar {
@@ -77,7 +78,8 @@
 /* Bookmark toolbar items & folders */
 toolbarbutton.bookmark-item {
   color: var(--anastasya-fg) !important;
-  border-radius: 6px !important;
+  border-radius: 8px !important;
+  border: none !important;
 }
 
 toolbarbutton.bookmark-item:hover,
@@ -86,10 +88,12 @@ toolbarbutton.bookmark-item[open="true"] {
   color: var(--anastasya-cryo) !important;
 }
 
-/* Tabs */
+/* Tabs: rounded, no double/excess outlines */
 .tabbrowser-tab .tab-background {
-  border-radius: 8px !important;
+  border-radius: 10px !important;
   margin-block: 3px !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
   transition: background-color 140ms ease, border-color 140ms ease !important;
 }
 
@@ -98,9 +102,9 @@ toolbarbutton.bookmark-item[open="true"] {
 }
 
 .tabbrowser-tab[selected="true"] > .tab-stack > .tab-background {
-  background: linear-gradient(180deg, rgba(18, 58, 92, 0.72) 0%, #101624 100%) !important;
-  border: 1px solid rgba(155, 212, 255, 0.42) !important;
-  box-shadow: 0 0 8px rgba(155, 212, 255, 0.14) !important;
+  background: linear-gradient(180deg, rgba(18, 58, 92, 0.65) 0%, #101624 100%) !important;
+  border: 1px solid rgba(155, 212, 255, 0.34) !important;
+  box-shadow: none !important;
 }
 
 .tabbrowser-tab[selected="true"] .tab-label {
@@ -111,24 +115,30 @@ toolbarbutton.bookmark-item[open="true"] {
   color: var(--anastasya-muted) !important;
 }
 
-/* URL bar & dropdown */
+/* URL bar & dropdown: clean rounded pill without stacked borders */
 #urlbar-background {
   background-color: var(--anastasya-surface) !important;
-  border-radius: 10px !important;
-  border: 1px solid rgba(155, 212, 255, 0.22) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(155, 212, 255, 0.20) !important;
+  box-shadow: none !important;
 }
 
 #urlbar[focused="true"] > #urlbar-background,
 #urlbar[open="true"] > #urlbar-background {
   background-color: var(--anastasya-surface-alt) !important;
   border-color: var(--anastasya-cryo) !important;
-  box-shadow: 0 0 0 1px rgba(155, 212, 255, 0.30) !important;
+  box-shadow: none !important;
 }
 
 .urlbarView {
   background-color: var(--anastasya-surface) !important;
   color: var(--anastasya-fg) !important;
-  border-radius: 0 0 10px 10px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(155, 212, 255, 0.20) !important;
+}
+
+.urlbarView-row {
+  border-radius: 8px !important;
 }
 
 .urlbarView-row[selected] {
@@ -136,7 +146,7 @@ toolbarbutton.bookmark-item[open="true"] {
   color: var(--anastasya-fg) !important;
 }
 
-/* Bookmark folder popups, context menus, hamburger/app menu, panels */
+/* Bookmark folder popups, context menus, app menu, panels */
 menupopup,
 menupopup > menu > menupopup,
 panel,
@@ -150,20 +160,15 @@ panelview,
   -moz-appearance: none !important;
   background-color: var(--anastasya-surface) !important;
   color: var(--anastasya-fg) !important;
-  border-color: var(--anastasya-cryo-dim) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(155, 212, 255, 0.24) !important;
+  box-shadow: none !important;
 }
 
-menupopup,
-panel > .panel-arrowcontainer > .panel-arrowbox > .panel-arrow,
-panelview {
-  background-color: var(--anastasya-surface) !important;
-}
-
-panel .panel-view-container,
-#appMenu-popup .panel-subview-body,
-#widget-overflow-mainView .panel-subview-body {
-  background-color: var(--anastasya-surface) !important;
-  color: var(--anastasya-fg) !important;
+panelview,
+.panel-subview-body,
+.menupopup-arrowscrollbox {
+  border: none !important;
 }
 
 menuitem,
@@ -172,7 +177,8 @@ menu,
 toolbarbutton.subviewbutton {
   appearance: none !important;
   color: var(--anastasya-fg) !important;
-  border-radius: 6px !important;
+  border-radius: 8px !important;
+  border: none !important;
 }
 
 menuitem:hover,
@@ -194,8 +200,8 @@ menuitem[disabled="true"],
 menuseparator,
 toolbarseparator,
 .PanelUI-subView toolbarseparator {
-  border-top-color: rgba(155, 212, 255, 0.18) !important;
-  border-bottom-color: transparent !important;
+  border-top-color: rgba(155, 212, 255, 0.14) !important;
+  border-bottom: none !important;
 }
 
 /* Sidebar, find bar, status panel */
@@ -204,29 +210,33 @@ toolbarseparator,
 #sidebar {
   background-color: var(--anastasya-abyss) !important;
   color: var(--anastasya-fg) !important;
+  border: none !important;
 }
 
 #sidebar-splitter {
-  border-color: rgba(155, 212, 255, 0.20) !important;
-  background-color: var(--anastasya-abyss) !important;
+  border: none !important;
+  background-color: rgba(155, 212, 255, 0.14) !important;
+  width: 1px !important;
 }
 
 findbar {
   background-color: var(--anastasya-surface) !important;
   color: var(--anastasya-fg) !important;
   border-top: 1px solid var(--anastasya-cryo-dim) !important;
+  border-bottom: none !important;
 }
 
 #statuspanel-label {
   background-color: var(--anastasya-surface) !important;
   color: var(--anastasya-cryo) !important;
   border: 1px solid var(--anastasya-cryo-dim) !important;
-  border-radius: 6px !important;
+  border-radius: 8px !important;
 }
 
 .toolbarbutton-1 {
   color: var(--anastasya-fg) !important;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
+  border: none !important;
 }
 
 .toolbarbutton-1:hover {

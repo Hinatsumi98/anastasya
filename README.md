@@ -53,7 +53,7 @@
   - Added the **Anastasya** Spicetify remodel (`dots/.config/spicetify/Themes/Anastasya/color.ini` and `user.css`) with frosted glass panels, Glacial Cryo/Amethyst gradients, and automated `backup apply` + `apply` hooks in the installer.
   - Added the **Anastasya Cryo** Kate syntax theme (`dots/.local/share/org.kde.syntax-highlighting/themes/anastasya-cryo.theme`) and `dots/.config/kate/katerc`, plus `spicetify-cli` and `kate` dependency checks in `sdata/dist-arch/install-deps.sh`.
 - **Firefox Anastasya Cryo Theme**
-  - Added `dots-extra/firefox/chrome/userChrome.css` and `userContent.css` styling the full browser UI, bookmark folders, app/context menus, popups, `about:*` pages, and scrollbars.
+  - Added `dots-extra/firefox/chrome/userChrome.css`, `userContent.css`, and `dots-extra/firefox/nighttab/anastasya-cryo.json` (NightTab preset) styling the full browser UI, rounded cards/popups without stacked/excess borders, `about:*` pages, and scrollbars.
   - Added `firefox` to `sdata/dist-arch/install-deps.sh` and `install_anastasya_firefox_theme()` in `sdata/subcmd-install/3.files.sh` to auto-detect both `~/.config/mozilla/firefox` and `~/.mozilla/firefox` profiles and enable `toolkit.legacyUserProfileCustomizations.stylesheets`.
 - **Dolphin & KDE / Qt Integration**
   - Added `dots/.local/share/color-schemes/AnastasyaCryo.colors` and pinned `dots/.config/dolphinrc` to `ColorScheme=AnastasyaCryo`.

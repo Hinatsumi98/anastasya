@@ -1,11 +1,11 @@
-/* Anastasya Cryo — Settings (about:preferences), Addons, Config & Scrollbars */
+/* Anastasya Cryo — NightTab, Settings (about:*), Rounded Cards & Scrollbars */
 :root,
 :host {
   --in-content-page-background: #0b0f19 !important;
   --in-content-page-color: #e6effa !important;
   --in-content-box-background: #101624 !important;
   --in-content-box-background-odd: #151d2f !important;
-  --in-content-box-border-color: rgba(155, 212, 255, 0.22) !important;
+  --in-content-box-border-color: rgba(155, 212, 255, 0.20) !important;
   --in-content-primary-button-background: #9bd4ff !important;
   --in-content-primary-button-background-hover: #b8e1ff !important;
   --in-content-primary-button-text-color: #06243d !important;
@@ -18,7 +18,7 @@
   --in-content-link-color: #9bd4ff !important;
   --in-content-link-color-hover: #d4b3e8 !important;
   --in-content-table-background: #101624 !important;
-  --in-content-border-color: rgba(155, 212, 255, 0.22) !important;
+  --in-content-border-color: rgba(155, 212, 255, 0.20) !important;
   --background-color-box: #101624 !important;
   --background-color-canvas: #0b0f19 !important;
   --text-color: #e6effa !important;
@@ -54,7 +54,9 @@
   button {
     background-color: #101624 !important;
     color: #e6effa !important;
-    border-color: rgba(155, 212, 255, 0.24) !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(155, 212, 255, 0.20) !important;
+    box-shadow: none !important;
   }
 
   .category[selected],
@@ -63,11 +65,28 @@
   [is="moz-button"][variant="primary"] {
     background-color: #123a5c !important;
     color: #9bd4ff !important;
-    border-color: rgba(155, 212, 255, 0.45) !important;
+    border-color: rgba(155, 212, 255, 0.38) !important;
+  }
+}
+
+/* NightTab extension styling (moz-extension://) */
+@-moz-document url-prefix("moz-extension://") {
+  body {
+    background-color: #0b0f19 !important;
+    color: #e6effa !important;
+  }
+  .bookmark,
+  .group,
+  .search-bar,
+  .modal,
+  button,
+  input {
+    border-radius: 12px !important;
+    box-shadow: none !important;
   }
 }
 
 * {
-  scrollbar-color: rgba(155, 212, 255, 0.35) #0b0f19;
+  scrollbar-color: rgba(155, 212, 255, 0.32) #0b0f19;
   scrollbar-width: thin;
 }
