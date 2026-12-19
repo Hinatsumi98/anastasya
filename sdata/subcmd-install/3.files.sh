@@ -229,6 +229,15 @@ install_anastasya_extras() {
       install_file "dots/.config/fastfetch/anastasya.png" "${XDG_CONFIG_HOME}/fastfetch/anastasya.png"
     fi
   fi
+  if [ -d "dots/.config/kate" ]; then
+    install_dir "dots/.config/kate" "${XDG_CONFIG_HOME}/kate"
+  fi
+  if [ -d "dots/.local/share/org.kde.syntax-highlighting/themes" ]; then
+    install_dir "dots/.local/share/org.kde.syntax-highlighting/themes" "${XDG_DATA_HOME}/org.kde.syntax-highlighting/themes"
+  fi
+  if [ -d "dots/.config/spicetify/Themes/Anastasya" ]; then
+    install_dir "dots/.config/spicetify/Themes/Anastasya" "${XDG_CONFIG_HOME}/spicetify/Themes/Anastasya"
+  fi
 }
 
 case "${EXPERIMENTAL_FILES_SCRIPT}" in
@@ -237,6 +246,24 @@ case "${EXPERIMENTAL_FILES_SCRIPT}" in
 esac
 showfun install_anastasya_extras
 v install_anastasya_extras
+
+apply_anastasya_spicetify() {
+  if ! command -v spicetify >/dev/null 2>&1; then
+    return 0
+  fi
+  if [ ! -d "/opt/spotify" ] && [ ! -f "$HOME/.config/spicetify/config-xpui.ini" ]; then
+    return 0
+  fi
+  if [ ! -f "$HOME/.config/spicetify/config-xpui.ini" ]; then
+    x spicetify config
+  fi
+  x spicetify backup apply
+  x spicetify config current_theme Anastasya color_scheme Anastasya inject_theme_js 1 inject_css 1 replace_colors 1 overwrite_assets 1
+  x spicetify apply
+}
+showfun apply_anastasya_spicetify
+v apply_anastasya_spicetify
+
 
 if [[ ! "$OS_GROUP_ID" == "fedora" ]]; then
   showfun install_google_sans_flex

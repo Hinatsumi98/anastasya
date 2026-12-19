@@ -1,0 +1,10 @@
+[Color]
+KTextEditor Renderer::Schema=Anastasya Cryo
+
+[General]
+Config File Version=5
+Restore Window Configuration=true
+
+[MainWindow]
+MenuBar=Enabled
+ToolBarsMovable=Disabled

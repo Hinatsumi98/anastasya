@@ -49,6 +49,9 @@
   - Added `dots/.config/fastfetch/config.jsonc` (Cryo stat bars for CPU/GPU temp, load, RAM, swap, and disk) and a true 1024×1024 PNG portrait at `dots/.config/fastfetch/anastasya.png`.
   - Updated `dots/.config/fish/config.fish` with a per-terminal `fastfetch` wrapper (`kitty-direct` for Kitty, `kitty` for Konsole, `sixel` for Foot) inside `fish_greeting` to prevent startup races and duplicate runs.
   - Fixed `dots/.config/foot/foot.ini` (`[colors]` → `[colors-dark]`) and kept Cryo schemes synced for `kitty`, `konsole` (`Anastasya.colorscheme`), `scheme-base.json`, and `starship.toml`.
+- **Spicetify & Kate Theming**
+  - Added the **Anastasya** Spicetify remodel (`dots/.config/spicetify/Themes/Anastasya/color.ini` and `user.css`) with frosted glass panels, Glacial Cryo/Amethyst gradients, and automated `backup apply` + `apply` hooks in the installer.
+  - Added the **Anastasya Cryo** Kate syntax theme (`dots/.local/share/org.kde.syntax-highlighting/themes/anastasya-cryo.theme`) and `dots/.config/kate/katerc`, plus `spicetify-cli` and `kate` dependency checks in `sdata/dist-arch/install-deps.sh`.
 - **Dolphin & KDE / Qt Integration**
   - Added `dots/.local/share/color-schemes/AnastasyaCryo.colors` and pinned `dots/.config/dolphinrc` to `ColorScheme=AnastasyaCryo`.
   - Updated `dots/.config/darklyrc` (translucent sidebar/menu opacity & rounded corners) and `dots/.config/kde-material-you-colors/config.conf` (Cryo colors + `Fidelity` variant).

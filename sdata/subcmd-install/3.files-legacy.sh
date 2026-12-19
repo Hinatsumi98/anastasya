@@ -19,6 +19,15 @@ case "${SKIP_MISCCONF}" in
     if [ -d "dots/.local/share/color-schemes" ]; then
       install_dir "dots/.local/share/color-schemes" "${XDG_DATA_HOME}"/color-schemes
     fi
+    if [ -d "dots/.config/kate" ]; then
+      install_dir "dots/.config/kate" "${XDG_CONFIG_HOME}"/kate
+    fi
+    if [ -d "dots/.local/share/org.kde.syntax-highlighting/themes" ]; then
+      install_dir "dots/.local/share/org.kde.syntax-highlighting/themes" "${XDG_DATA_HOME}"/org.kde.syntax-highlighting/themes
+    fi
+    if [ -d "dots/.config/spicetify/Themes/Anastasya" ]; then
+      install_dir "dots/.config/spicetify/Themes/Anastasya" "${XDG_CONFIG_HOME}"/spicetify/Themes/Anastasya
+    fi
     ;;
 esac
 

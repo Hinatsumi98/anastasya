@@ -106,6 +106,8 @@ install_anastasya_terminal_deps(){
   local -a pkgs=()
   command -v fastfetch >/dev/null 2>&1 || pkgs+=(fastfetch)
   command -v magick >/dev/null 2>&1 || pkgs+=(imagemagick)
+  command -v kate >/dev/null 2>&1 || pkgs+=(kate)
+  command -v spicetify >/dev/null 2>&1 || pkgs+=(spicetify-cli)
   if (( ${#pkgs[@]} > 0 )); then
     printf "${STY_CYAN}[$0]: Installing Anastasya terminal/fastfetch dependencies: ${pkgs[*]}${STY_RST}\n"
     x sudo pacman -S --needed --noconfirm "${pkgs[@]}"
