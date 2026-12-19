@@ -1,8 +1,5 @@
 # Commands to run in interactive sessions can go here
 if status is-interactive
-    # No greeting
-    set fish_greeting
-
     # Use starship
     function starship_transient_prompt_func
         starship module character
@@ -11,7 +8,7 @@ if status is-interactive
         starship init fish | source
         enable_transience
     end
-    
+
     # Colors
     if test -f ~/.local/state/quickshell/user/generated/terminal/sequences.txt
         cat ~/.local/state/quickshell/user/generated/terminal/sequences.txt
@@ -29,5 +26,24 @@ if status is-interactive
     end
     if test "$TERM" = "xterm-kitty"
         alias ssh 'kitten ssh'
+    end
+
+    # Anastasya Fastfetch (auto-pick working image protocol per terminal)
+    function fastfetch --wraps fastfetch
+        if test "$TERM" = "xterm-kitty"
+            command fastfetch --logo-type kitty-direct $argv
+        else if set -q KONSOLE_VERSION
+            command fastfetch --logo-type kitty $argv
+        else
+            command fastfetch --logo-type sixel $argv
+        end
+    end
+    alias fetch fastfetch
+
+    # Run once after TTY init (prevents Hyprland/Kitty startup race)
+    function fish_greeting
+        if command -q fastfetch; and test "$TERM" != "linux"
+            fastfetch
+        end
     end
 end
