@@ -1,7 +1,7 @@
 hl.config({
     general = {
         col = {
-            active_border   = "rgba({{colors.primary.default.hex_stripped}}cc) rgba({{colors.tertiary.default.hex_stripped}}aa) 45deg",
+            active_border   = { colors = { "rgba({{colors.primary.default.hex_stripped}}cc)", "rgba({{colors.tertiary.default.hex_stripped}}aa)" }, angle = 45 },
             inactive_border = "rgba({{colors.surface_container_low.default.hex_stripped}}55)",
         },
     },
@@ -11,6 +11,6 @@ hl.config({
 })
 
 hl.window_rule({
-    match        = { pin = 1 },
-    border_color = "rgba({{colors.error.default.hex_stripped}}cc) rgba({{colors.primary.default.hex_stripped}}aa) 45deg",
+    match        = { pin = true },
+    border_color = { colors = { "rgba({{colors.error.default.hex_stripped}}cc)", "rgba({{colors.primary.default.hex_stripped}}aa)" }, angle = 45 },
 })
