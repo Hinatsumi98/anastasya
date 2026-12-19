@@ -46,6 +46,12 @@ hl.window_rule({match = {title = ".*Welcome" },                              flo
 hl.window_rule({match = {title = "^(Anastasya Settings|illogical-impulse Settings)$" }, float = true})
 hl.window_rule({match = {title = "^(Anastasya Settings|illogical-impulse Settings)$" }, center = true})
 hl.window_rule({match = {title = "^(Anastasya Settings|illogical-impulse Settings)$" }, no_blur = false})
+hl.window_rule({match = {title = ".*Welcome" }, center = true})
+hl.window_rule({match = {title = ".*Welcome" }, no_blur = false})
+-- Anastasya frosted glass blur for Dolphin & terminals
+hl.window_rule({match = {class = "^(org\\.kde\\.dolphin)$" }, no_blur = false})
+hl.window_rule({match = {class = "^(org\\.kde\\.dolphin)$" }, opacity = "0.94 0.88"})
+hl.window_rule({match = {class = "^(kitty|foot|org\\.kde\\.konsole)$" }, no_blur = false})
 hl.window_rule({match = {title = ".*Shell conflicts.*" },                    float = true})
 hl.window_rule({match = {class = "org.freedesktop.impl.portal.desktop.kde" }, float = true})
 hl.window_rule({match = {class = "org.freedesktop.impl.portal.desktop.kde" }, size = {"(monitor_w*0.60)", "(monitor_h*0.65)"} })

@@ -1,5 +1,6 @@
 import qs.modules.common
 import qs.modules.common.widgets
+import qs.modules.common.functions
 import QtQuick
 import QtQuick.Layouts
 
@@ -23,6 +24,8 @@ RippleButton {
     Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
     background.implicitHeight: size
     background.implicitWidth: size
+    background.border.width: 1
+    background.border.color: (button.focus || button.hovered) ? Appearance.colors.colPrimary : ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.28)
 
     Behavior on buttonRadius {
         animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)

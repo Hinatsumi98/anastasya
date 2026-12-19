@@ -1,2 +1,10 @@
 [Style]
+CornerRadius=10
+DolphinSidebarOpacity=65
+DrawBackgroundGradient=false
+MenuItemDrawStrongFocus=true
+MenuOpacity=82
+SplitterProxyEnabled=true
+TabBarDrawCenteredTabs=true
+ToolBarDrawItemSeparator=false
 WidgetDrawShadow=false

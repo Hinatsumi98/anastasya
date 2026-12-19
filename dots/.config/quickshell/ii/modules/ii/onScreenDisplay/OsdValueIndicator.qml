@@ -32,6 +32,8 @@ Item {
         }
         radius: Appearance.rounding.full
         color: Appearance.colors.colLayer0
+        border.width: 1
+        border.color: Appearance.colors.colLayer0Border
 
         implicitWidth: valueRow.implicitWidth
         implicitHeight: valueRow.implicitHeight
@@ -55,7 +57,7 @@ Item {
                         centerIn: parent
                         alignWhenCentered: !root.rotateIcon
                     }
-                    color: Appearance.colors.colOnLayer0
+                    color: Appearance.colors.colPrimary
                     renderType: Text.QtRendering
 
                     text: root.icon

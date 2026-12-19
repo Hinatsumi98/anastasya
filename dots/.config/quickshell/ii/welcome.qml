@@ -39,7 +39,7 @@ ApplicationWindow {
     minimumHeight: 400
     width: 900
     height: 650
-    color: Appearance.m3colors.m3background
+    color: ColorUtils.applyAlpha(Appearance.m3colors.m3background, 0.84)
 
     Process {
         id: konachanWallProc

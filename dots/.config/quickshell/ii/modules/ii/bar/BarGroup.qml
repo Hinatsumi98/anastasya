@@ -1,4 +1,5 @@
 import qs.modules.common
+import qs.modules.common.functions
 import QtQuick
 import QtQuick.Layouts
 
@@ -21,6 +22,8 @@ Item {
         }
         color: Config.options?.bar.borderless ? "transparent" : Appearance.colors.colLayer1
         radius: Appearance.rounding.small
+        border.width: Config.options?.bar.borderless ? 0 : 1
+        border.color: ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.16)
     }
 
     GridLayout {
