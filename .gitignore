@@ -1,17 +1,4 @@
-/diagnose.result
-/cache
-
-# Ignore Python cache files
+build/
+config.json
+hyprland/local.lua
 __pycache__/
-*.py[cod]
-
-/dots/.config/quickshell/ii/.qmlls.ini
-
-# exp-update
-/.update-lock
-
-# custom os-release
-/os-release
-
-# Emacs auto backup file
-*~

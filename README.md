@@ -1,96 +1,126 @@
-<div align="center">
-  <h1>❄ Anastasya — Hyprland & Quickshell Dotfiles ❄</h1>
-  <p><em>A dark, moody Snezhnaya / Cryo Archon (Genshin Impact) desktop rice built on Hyprland (Lua) + Quickshell.</em></p>
+<div align="center" markdown="1">
 
-  <p>
-    <a href="https://github.com/Hinatsumi98/anastasya/commits/main"><img src="https://img.shields.io/github/last-commit/Hinatsumi98/anastasya?style=for-the-badge&color=9bd4ff&logo=git&logoColor=e6effa&labelColor=0b0f19" alt="Last Commit"/></a>
-    <a href="https://github.com/Hinatsumi98/anastasya/stargazers"><img src="https://img.shields.io/github/stars/Hinatsumi98/anastasya?style=for-the-badge&color=d4b3e8&logo=github&logoColor=e6effa&labelColor=0b0f19" alt="Stars"/></a>
-    <a href="https://github.com/Hinatsumi98/anastasya"><img src="https://img.shields.io/github/repo-size/Hinatsumi98/anastasya?style=for-the-badge&color=8ee3d4&label=SIZE&logo=files&logoColor=e6effa&labelColor=0b0f19" alt="Repo Size"/></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-GPL--3.0-9bd4ff?style=for-the-badge&labelColor=0b0f19" alt="GPL-3.0"/></a>
-  </p>
+# end4pC++
 
-  <img src=".github/assets/anastasya-banner.jpg" alt="Anastasya Snezhnaya Desktop Wallpaper" width="100%" />
+**A light, native desktop shell for Wayland, written in C++.**
+Bar · launcher · notifications · control center · wallpaper · lock screen · widgets · its own Settings app.
+No Qt, no QML, no GTK widgets: just `cairo` + `pango` in one small process.
+
+![Hyprland](https://img.shields.io/badge/Hyprland-0.55%2B-58E1FF?style=flat-square)
+![niri](https://img.shields.io/badge/niri-supported-9ece6a?style=flat-square)
+![sway](https://img.shields.io/badge/SwayFX-supported-7aa2f7?style=flat-square)
+![MangoWC](https://img.shields.io/badge/MangoWC-supported-cba6f7?style=flat-square)
+![C++](https://img.shields.io/badge/C%2B%2B-meson%20%2B%20ninja-f7768e?style=flat-square)
+![License](https://img.shields.io/badge/license-GPL--3.0-bb9af7?style=flat-square)
+![Status](https://img.shields.io/badge/status-pre--alpha3-e0af68?style=flat-square)
+
+[Install](docs/install.md) · [Features](docs/features.md) · [CLI reference](docs/commands.md) · [Keybinds](docs/keybinds.md) · [Configuration](docs/configuration.md) · [Languages](docs/languages.md) · [Troubleshooting](docs/troubleshooting.md)
+
 </div>
 
----
+<div align="center" markdown="1">
 
-## Overview
+<img src="screenshots/1.png" alt="end4pC on Hyprland: bar, media player, weather, calendar and resources" width="100%">
 
-**Anastasya** is a custom Cryo-themed edition of [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (`illogical-impulse` / Quickshell), redesigned around obsidian-navy frosted glass surfaces, Glacial Cryo blue accents, Imperial Amethyst gradients, and subtle Fatui crimson highlights.
+</div>
 
-### Anastasya Cryo Palette
+## 🎬 Showcase
 
-| Role | Token | Hex |
-| :--- | :--- | :--- |
-| **Background / Surface** | Obsidian Winter | `#0B0F19` |
-| **Surface Lowest** | Abyssal Night | `#07090F` |
-| **Surface Layers** | Zapolyarny Slate | `#101624` / `#151D2F` / `#1C273D` / `#25324D` |
-| **Primary Accent** | Glacial Cryo | `#9BD4FF` |
-| **Primary Container** | Deep Cryo Glass | `#123A5C` |
-| **Secondary Accent** | Silvered Ice | `#B6C7E8` |
-| **Tertiary Accent** | Imperial Amethyst | `#D4B3E8` |
-| **Alert / Error** | Fatui Crimson | `#FF8A9E` / `#7D1128` |
-| **Success / Aurora** | Polar Aurora | `#8EE3D4` |
-| **Foreground** | Crisp Snowfall | `#E6EFFA` |
+A showcase of the shell by [Geminiafk](https://github.com/Geminiafk) (click the picture to watch it on YouTube):
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=oX4zNNE_gWA">
+    <img src="https://img.youtube.com/vi/oX4zNNE_gWA/maxresdefault.jpg" alt="end4pC showcase on YouTube" width="85%">
+  </a>
+</p>
 
 ---
 
-## What's Included & Recent Changes
+> **Anastasya Cryo Edition (Rebased on `end4pC++` `pre-alpha4`):**
+> Includes the native `schemes/anastasya.json` palette, Hyprland Lua Cryo-to-amethyst borders & blur rules, Fastfetch portrait/stat bar, Dolphin/KDE `AnastasyaCryo.colors`, Spicetify remodel, Kate syntax theme, and Firefox + NightTab `7.3.0` (`Raven`) preset.
 
-- **Hyprland (Lua) & Matugen**
-  - Dual-tone Cryo-to-amethyst active borders using Hyprland 0.55+ Lua table syntax (`{ colors = { "rgba(9bd4ffcc)", "rgba(c19ae0aa)" }, angle = 45 }`) in `dots/.config/hypr/hyprland/colors.lua`, `general.lua`, and `matugen/templates/hyprland/colors.lua` (fixing `general.col.active_border` invalid color errors and `pin = true` window rules).
-  - Updated `dots/.config/hypr/hyprland/rules.lua` to center and enable Hyprland blur (`no_blur = false`) on `Anastasya Settings`, `.*Welcome`, Dolphin (`org.kde.dolphin` with `0.94 0.88` opacity), and terminals (`kitty`, `foot`, `org.kde.konsole`).
-- **Quickshell (`ii`) & Settings Overhaul**
-  - Full Material 3 & ANSI 16 Cryo palette in `dots/.config/quickshell/ii/modules/common/Appearance.qml`, with `colLayer0Border` set to translucent Glacial Cryo so bars, sidebars, dock, OSD, and popups share unified frost borders.
-  - `dots/.config/quickshell/ii/settings.qml` rebranded to **Anastasya Settings** with a translucent obsidian-navy backdrop, `anastasya-symbolic` titlebar emblem, Cryo-to-amethyst hairline divider, and Cryo-bordered content pane.
-  - Shared widget theming across `ContentSection.qml` (frosted Cryo cards & dividers), `NavigationRailTabArray.qml` & `NavigationRailButton.qml` (deep-Cryo active pill + gradient notch), `MaterialTextArea.qml` (rounded glass inputs), and `modules/settings/QuickConfig.qml` (fixed wallpaper preview mask & Cryo frame).
-  - Fixed `SessionActionButton.qml` (`RippleButton` background border overlay so `shell.qml` loads cleanly), added `assets/icons/anastasya-symbolic.svg`, `defaults/ai/prompts/ii-Anastasya.md`, and updated `welcome.qml` & `About.qml`.
-- **Terminals, Shell & Fastfetch Stat Bar**
-  - Added `dots/.config/fastfetch/config.jsonc` (Cryo stat bars for CPU/GPU temp, load, RAM, swap, and disk) and a true 1024×1024 PNG portrait at `dots/.config/fastfetch/anastasya.png`.
-  - Updated `dots/.config/fish/config.fish` with a per-terminal `fastfetch` wrapper (`kitty-direct` for Kitty, `kitty` for Konsole, `sixel` for Foot) inside `fish_greeting` to prevent startup races and duplicate runs.
-  - Fixed `dots/.config/foot/foot.ini` (`[colors]` → `[colors-dark]`) and kept Cryo schemes synced for `kitty`, `konsole` (`Anastasya.colorscheme`), `scheme-base.json`, and `starship.toml`.
-- **Spicetify & Kate Theming**
-  - Added the **Anastasya** Spicetify remodel (`dots/.config/spicetify/Themes/Anastasya/color.ini` and `user.css`) with frosted glass panels, Glacial Cryo/Amethyst gradients, and automated `backup apply` + `apply` hooks in the installer.
-  - Added the **Anastasya Cryo** Kate syntax theme (`dots/.local/share/org.kde.syntax-highlighting/themes/anastasya-cryo.theme`) and `dots/.config/kate/katerc`, plus `spicetify-cli` and `kate` dependency checks in `sdata/dist-arch/install-deps.sh`.
-- **Firefox Anastasya Cryo Theme**
-  - Added `dots-extra/firefox/chrome/userChrome.css`, `userContent.css`, and `dots-extra/firefox/nighttab/anastasya-cryo.json` (NightTab preset) styling the full browser UI, rounded cards/popups without stacked/excess borders, `about:*` pages, and scrollbars. Also added `sdata/subcmd-install/install-nighttab.sh` (hooked into `3.files.sh`) to install the NightTab extension into detected Firefox profiles.
-  - Added `firefox` to `sdata/dist-arch/install-deps.sh` and `install_anastasya_firefox_theme()` in `sdata/subcmd-install/3.files.sh` to auto-detect both `~/.config/mozilla/firefox` and `~/.mozilla/firefox` profiles and enable `toolkit.legacyUserProfileCustomizations.stylesheets`.
-- **Dolphin & KDE / Qt Integration**
-  - Added `dots/.local/share/color-schemes/AnastasyaCryo.colors` and pinned `dots/.config/dolphinrc` to `ColorScheme=AnastasyaCryo`.
-  - Updated `dots/.config/darklyrc` (translucent sidebar/menu opacity & rounded corners) and `dots/.config/kde-material-you-colors/config.conf` (Cryo colors + `Fidelity` variant).
-- **4K Wallpapers & Lockscreens**
-  - `dots/.config/quickshell/ii/assets/images/default_wallpaper.png` (3840×2160 Anastasya over Zapolyarny Palace) and `anastasya_aurora_4k.png` (3840×2160 Cryo Aurora emblem).
-  - Themed `hyprlock.conf` / `colors.conf` (Zapolyarny Palace subtitle) and `dots-extra/swaylock/config`.
-- **Repository & Publishing**
-  - Rebranded `setup`, `sdata/lib/dist-determine.sh`, `.github/ISSUE_TEMPLATE/`, `.github/CONTRIBUTING.md`, and `dots/.config/zshrc.d/anastasya.zsh`; removed upstream-only `FUNDING.yml` and bot workflows; included `publish.sh`.
+It started as a C++ port of my Quickshell config and keeps its Material 3 look.
+
+> [!WARNING]
+> **Pre-alpha.** The project changes quickly and things may break. Tested on Arch Linux with Hyprland 0.57.1 (Lua config); niri, sway (SwayFX) and MangoWC are supported too (on MangoWC through its `mmsg` IPC). Fedora 45 is supported by the installer (packages and build checked in a container; the graphical session is not tested yet), and Void Linux too (`xbps-install`).
 
 ---
 
-## Installation
+## What is in it
 
-> **Note:** Requires Hyprland 0.55+ (Lua config support) and Quickshell.
+- **Bar, panels and launcher:** the bar in six styles, launcher with clipboard history and emoji, control center, notifications, media card with lyrics, Alt+Tab switcher with live previews, power menu.
+- **Wallpaper and themes:** local, Wallhaven, Unsplash and Pexels wallpapers, palettes generated from the wallpaper (matugen) or ready-made themes.
+- **Capture and tools:** screenshots and recording with annotations, OCR, Google Lens and QR; Tools with a translator, notes, converters, timers, a key bind editor and more.
+- **Desktop and system:** widgets, lock screen, game overlay, hot corners, Task Manager, accessibility, and a Settings app that configures almost everything.
+- **Nine small programs of their own**, in the same Material look: [**Play3r**](docs/play3r.md), a music player with synced lyrics; [**Fil3s**](docs/fil3s.md), a file manager with one-click conversions and archives; [**T3xt**](docs/t3xt.md), a text editor with syntax highlighting in the colours of the shell; [**Imag3s**](docs/imag3s.md), an image viewer where you can also draw on the picture; [**Calculat3**](docs/calculat3.md), a calculator with scientific, programming and unit modes; [**View3r**](docs/view3r.md), a PDF viewer; [**Disk Manag3r**](docs/part3d.md), a disk manager that makes bootable USB drives from an ISO; [**Vid3os**](docs/vid3os.md), a video player; [**Softwar3**](docs/softwar3.md), a software store for Flatpak, pacman and the AUR.
+
+Play3r's Downloader tab only runs the separate program `yt-dlp` on links you give it: download only what you have the right to (see the [disclaimer](docs/play3r.md#disclaimer)).
+
+The full list is in [Features](docs/features.md).
+
+## Install
+
+On Arch Linux, Fedora and Void Linux the installer does everything (it asks before it changes anything, and moves your old configs to a backup, never deletes them). It asks which compositors you want set up — Hyprland, niri, sway or MangoWC (`--compositors hyprland,niri,sway,mango`):
 
 ```bash
-git clone --recurse-submodules https://github.com/Hinatsumi98/anastasya.git
-cd anastasya
-./setup install
+git clone https://github.com/pctrade/end4pC.git ~/.config/end4pC
+~/.config/end4pC/installer/install.sh --dry-run    # shows what it would do, changes nothing
+~/.config/end4pC/installer/install.sh              # asks before it does anything
 ```
 
-To copy the KDE color scheme if you sync `.local/share` manually:
+### Choosing which apps you get
 
-```bash
-mkdir -p ~/.local/share/color-schemes
-cp dots/.local/share/color-schemes/AnastasyaCryo.colors ~/.local/share/color-schemes/
-```
+The shell comes with nine small apps of its own. The installer **asks which ones you want** and installs only those. You type the **numbers** of the list, separated by spaces:
 
-Useful keybinds after logging in:
-- `Super + /` — Open keybind cheatsheet
-- `Super + Enter` — Terminal
-- `Super + I` — Settings app
+| Program | Number |
+|---|---|
+| Play3r (music player) | `1` |
+| Fil3s (file manager) | `2` |
+| T3xt (text editor) | `3` |
+| Imag3s (image viewer) | `4` |
+| Calculat3 (calculator) | `5` |
+| View3r (PDF viewer) | `6` |
+| Vid3os (video player) | `7` |
+| Softwar3 (software store) | `8` |
+| Disk Manag3r (disks and bootable USB) | `9` |
+
+| You type | You get |
+|---|---|
+| **just Enter** | **all nine** (this is the default) |
+| `1 3 5` (or `135`) | only Play3r, T3xt and Calculat3 |
+| `0` | **none of the apps**: only the shell with Settings, Tools and the lock screen |
+
+The shell itself, Settings, Tools and the lock screen are always installed; the numbers only decide the nine apps. To skip the question: `install.sh --apps play3r,fil3s` (names, separated by commas), `--apps none` or `--apps all`. Changed your mind? `meson configure build -Dapps=play3r,fil3s` and `ninja -C build` inside `~/.config/end4pC` (see [Requirements and install](docs/install.md)). `--dry-run` shows what you would get without changing anything.
+
+Other distributions, the packages it needs, updating (`end4pC update`) and launching it: [Requirements and install](docs/install.md). The shell has to live in `~/.config/end4pC`.
+
+## Documentation
+
+| | |
+|---|---|
+| [Requirements and install](docs/install.md) | Packages, installer, building by hand, updating, launching |
+| [Features](docs/features.md) | Everything the shell does |
+| [Play3r](docs/play3r.md) · [Fil3s](docs/fil3s.md) · [T3xt](docs/t3xt.md) · [Imag3s](docs/imag3s.md) · [Calculat3](docs/calculat3.md) · [View3r](docs/view3r.md) · [Disk Manag3r](docs/part3d.md) · [Vid3os](docs/vid3os.md) · [Softwar3](docs/softwar3.md) | The music player, the file manager, the text editor, the image viewer, the calculator, the PDF viewer, the disk manager, the video player and the software store |
+| [Command line reference](docs/commands.md) | Every `end4pC` command |
+| [Keybinds](docs/keybinds.md) | The default binds and how to edit them |
+| [Configuration](docs/configuration.md) | Where the settings live |
+| [Languages](docs/languages.md) | Choosing and translating |
+| [Troubleshooting](docs/troubleshooting.md) | When something does not work |
+
+> [!NOTE]
+> The shell is also its own command line: every panel, widget and setting can be driven from a terminal or a key bind. See the [command line reference](docs/commands.md).
 
 ---
 
-## Credits & License
+## Credits
 
-- Built on [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (`illogical-impulse`) and [Quickshell](https://quickshell.outfoxxed.me/).
-- Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
+- Inspired by [end-4's dots-hyprland](https://github.com/end-4/dots-hyprland) (illogical-impulse) and its Material look.
+- Palettes from the wallpaper: [matugen](https://github.com/InioX/matugen).
+- Icons: [Solar Icon Set](https://github.com/480-Design/Solar-Icon-Set) (CC BY 4.0). Glyphs: Material Symbols. Shapes: Material 3 expressive shapes.
+- Dotfiles of the installer: based on end-4's dots-hyprland (GPL-3.0). More in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## License
+
+end4pC is free software under the [GNU General Public License v3.0](LICENSE). Copyright (C) 2026 pctrade.
+
+The icons, fonts and configs it includes keep their own licenses: see [THIRD_PARTY.md](THIRD_PARTY.md).
