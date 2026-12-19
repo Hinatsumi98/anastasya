@@ -24,8 +24,18 @@ RippleButton {
     Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
     background.implicitHeight: size
     background.implicitWidth: size
-    background.border.width: 1
-    background.border.color: (button.focus || button.hovered) ? Appearance.colors.colPrimary : ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.28)
+
+    Rectangle {
+        anchors.fill: button.background
+        color: "transparent"
+        radius: button.buttonEffectiveRadius
+        border.width: 1
+        border.color: (button.focus || button.hovered) ? Appearance.colors.colPrimary : ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.28)
+
+        Behavior on radius {
+            animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
+        }
+    }
 
     Behavior on buttonRadius {
         animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
