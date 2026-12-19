@@ -69,7 +69,7 @@ ApplicationWindow {
 
     visible: true
     onClosing: Qt.quit()
-    title: "illogical-impulse Settings"
+    title: "Anastasya Settings"
 
     Component.onCompleted: {
         MaterialThemeLoader.reapplyTheme()
@@ -80,7 +80,7 @@ ApplicationWindow {
     minimumHeight: 500
     width: 1100
     height: 750
-    color: Appearance.m3colors.m3background
+    color: CF.ColorUtils.applyAlpha(Appearance.m3colors.m3background, 0.84)
 
     ColumnLayout {
         anchors {
@@ -114,7 +114,7 @@ ApplicationWindow {
             Layout.fillWidth: true
             Layout.fillHeight: false
             implicitHeight: Math.max(titleText.implicitHeight, windowControlsRow.implicitHeight)
-            StyledText {
+            RowLayout {
                 id: titleText
                 anchors {
                     left: Config.options.windows.centerTitle ? undefined : parent.left
@@ -122,12 +122,26 @@ ApplicationWindow {
                     verticalCenter: parent.verticalCenter
                     leftMargin: 12
                 }
-                color: Appearance.colors.colOnLayer0
-                text: Translation.tr("Settings")
-                font {
-                    family: Appearance.font.family.title
-                    pixelSize: Appearance.font.pixelSize.title
-                    variableAxes: Appearance.font.variableAxes.title
+                spacing: 8
+
+                CustomIcon {
+                    source: "anastasya-symbolic"
+                    colorize: true
+                    color: Appearance.colors.colPrimary
+                    width: 22
+                    height: 22
+                    Layout.preferredWidth: 22
+                    Layout.preferredHeight: 22
+                }
+
+                StyledText {
+                    color: Appearance.colors.colOnLayer0
+                    text: Translation.tr("Anastasya Settings")
+                    font {
+                        family: Appearance.font.family.title
+                        pixelSize: Appearance.font.pixelSize.title
+                        variableAxes: Appearance.font.variableAxes.title
+                    }
                 }
             }
             RowLayout { // Window controls row
@@ -146,6 +160,19 @@ ApplicationWindow {
                         iconSize: 20
                     }
                 }
+            }
+        }
+
+        Rectangle {
+            visible: Config.options?.windows.showTitlebar
+            Layout.fillWidth: true
+            implicitHeight: 1
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0.0; color: "transparent" }
+                GradientStop { position: 0.25; color: CF.ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.55) }
+                GradientStop { position: 0.75; color: CF.ColorUtils.applyAlpha(Appearance.colors.colTertiary, 0.45) }
+                GradientStop { position: 1.0; color: "transparent" }
             }
         }
 
@@ -230,8 +257,10 @@ ApplicationWindow {
             Rectangle { // Content container
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                color: Appearance.m3colors.m3surfaceContainerLow
+                color: CF.ColorUtils.applyAlpha(Appearance.m3colors.m3surfaceContainerLow, 0.78)
                 radius: Appearance.rounding.windowRounding - root.contentPadding
+                border.width: 1
+                border.color: CF.ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.22)
 
                 Loader {
                     id: pageLoader

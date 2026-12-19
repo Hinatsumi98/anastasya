@@ -67,7 +67,7 @@ ContentPage {
             Item {
                 implicitWidth: 340
                 implicitHeight: 200
-                
+
                 StyledImage {
                     id: wallpaperPreview
                     anchors.fill: parent
@@ -77,11 +77,19 @@ ContentPage {
                     layer.enabled: true
                     layer.effect: OpacityMask {
                         maskSource: Rectangle {
-                            width: 360
-                            height: 200
+                            width: wallpaperPreview.width
+                            height: wallpaperPreview.height
                             radius: Appearance.rounding.normal
                         }
                     }
+                }
+
+                Rectangle {
+                    anchors.fill: parent
+                    color: "transparent"
+                    radius: Appearance.rounding.normal
+                    border.width: 1.5
+                    border.color: ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.45)
                 }
             }
 

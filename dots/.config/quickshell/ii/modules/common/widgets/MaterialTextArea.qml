@@ -1,12 +1,11 @@
 import qs.modules.common
+import qs.modules.common.functions
 import QtQuick
 import QtQuick.Controls.Material
 import QtQuick.Controls
 
 /**
- * Material 3 styled TextArea (filled style)
- * https://m3.material.io/components/text-fields/overview
- * Note: We don't use NativeRendering because it makes the small placeholder text look weird
+ * Material 3 styled TextArea (Anastasya Cryo glass style)
  */
 TextArea {
     id: root
@@ -23,23 +22,18 @@ TextArea {
     placeholderTextColor: Appearance.m3colors.m3outline
 
     background: Rectangle {
-        implicitHeight: 56
-        color: Appearance.m3colors.m3surface
-        topLeftRadius: 4
-        topRightRadius: 4
-        Rectangle {
-            anchors {
-                left: parent.left
-                right: parent.right
-                bottom: parent.bottom
-            }
-            height: 1
-            color: root.focus ? Appearance.m3colors.m3primary : 
-                root.hovered ? Appearance.m3colors.m3outline : Appearance.m3colors.m3outlineVariant
+        implicitHeight: 52
+        radius: Appearance.rounding.small
+        color: ColorUtils.applyAlpha(Appearance.m3colors.m3surfaceContainerLowest, 0.78)
+        border.width: root.focus ? 1.5 : 1
+        border.color: root.focus
+            ? Appearance.colors.colPrimary
+            : root.hovered
+                ? ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.45)
+                : ColorUtils.applyAlpha(Appearance.colors.colOutlineVariant, 0.8)
 
-            Behavior on color {
-                animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
-            }
+        Behavior on border.color {
+            animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
         }
     }
 
