@@ -109,6 +109,7 @@ install_anastasya_terminal_deps(){
   command -v kate >/dev/null 2>&1 || pkgs+=(kate)
   command -v spicetify >/dev/null 2>&1 || pkgs+=(spicetify-cli)
   command -v firefox >/dev/null 2>&1 || pkgs+=(firefox)
+  command -v curl >/dev/null 2>&1 || pkgs+=(curl)
   if (( ${#pkgs[@]} > 0 )); then
     printf "${STY_CYAN}[$0]: Installing Anastasya terminal/fastfetch dependencies: ${pkgs[*]}${STY_RST}\n"
     x sudo pacman -S --needed --noconfirm "${pkgs[@]}"

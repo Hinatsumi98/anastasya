@@ -289,6 +289,16 @@ install_anastasya_firefox_theme() {
 showfun install_anastasya_firefox_theme
 v install_anastasya_firefox_theme
 
+install_anastasya_nighttab() {
+  local helper="sdata/subcmd-install/install-nighttab.sh"
+  if [ -f "$helper" ]; then
+    v bash "$helper"
+  fi
+}
+showfun install_anastasya_nighttab
+v install_anastasya_nighttab
+
+
 
 
 if [[ ! "$OS_GROUP_ID" == "fedora" ]]; then
