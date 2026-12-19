@@ -218,10 +218,25 @@ v auto_update_git_submodule
 # Backup
 if [[ ! "${SKIP_BACKUP}" == true ]]; then auto_backup_configs; fi
 
+# Anastasya extras: KDE color schemes & fastfetch config/portrait
+install_anastasya_extras() {
+  if [ -d "dots/.local/share/color-schemes" ]; then
+    install_dir "dots/.local/share/color-schemes" "${XDG_DATA_HOME}/color-schemes"
+  fi
+  if [ -d "dots/.config/fastfetch" ]; then
+    install_dir__ignore_existing "dots/.config/fastfetch" "${XDG_CONFIG_HOME}/fastfetch"
+    if [ -f "dots/.config/fastfetch/anastasya.png" ]; then
+      install_file "dots/.config/fastfetch/anastasya.png" "${XDG_CONFIG_HOME}/fastfetch/anastasya.png"
+    fi
+  fi
+}
+
 case "${EXPERIMENTAL_FILES_SCRIPT}" in
   true)source sdata/subcmd-install/3.files-exp.sh;;
   *)source sdata/subcmd-install/3.files-legacy.sh;;
 esac
+showfun install_anastasya_extras
+v install_anastasya_extras
 
 if [[ ! "$OS_GROUP_ID" == "fedora" ]]; then
   showfun install_google_sans_flex

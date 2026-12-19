@@ -16,6 +16,9 @@ case "${SKIP_MISCCONF}" in
       fi
     done
     install_dir "dots/.local/share/konsole" "${XDG_DATA_HOME}"/konsole
+    if [ -d "dots/.local/share/color-schemes" ]; then
+      install_dir "dots/.local/share/color-schemes" "${XDG_DATA_HOME}"/color-schemes
+    fi
     ;;
 esac
 

@@ -102,6 +102,18 @@ for i in "${metapkgs[@]}"; do
   v install-local-pkgbuild "$i" "$metainstallflags"
 done
 
+install_anastasya_terminal_deps(){
+  local -a pkgs=()
+  command -v fastfetch >/dev/null 2>&1 || pkgs+=(fastfetch)
+  command -v magick >/dev/null 2>&1 || pkgs+=(imagemagick)
+  if (( ${#pkgs[@]} > 0 )); then
+    printf "${STY_CYAN}[$0]: Installing Anastasya terminal/fastfetch dependencies: ${pkgs[*]}${STY_RST}\n"
+    x sudo pacman -S --needed --noconfirm "${pkgs[@]}"
+  fi
+}
+showfun install_anastasya_terminal_deps
+v install_anastasya_terminal_deps
+
 install-dinit-service-packages(){
   local -a pkgs=()
   local pkg
