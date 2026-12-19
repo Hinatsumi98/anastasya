@@ -1,0 +1,73 @@
+/* Anastasya Cryo — Settings (about:preferences), Addons, Config & Scrollbars */
+:root,
+:host {
+  --in-content-page-background: #0b0f19 !important;
+  --in-content-page-color: #e6effa !important;
+  --in-content-box-background: #101624 !important;
+  --in-content-box-background-odd: #151d2f !important;
+  --in-content-box-border-color: rgba(155, 212, 255, 0.22) !important;
+  --in-content-primary-button-background: #9bd4ff !important;
+  --in-content-primary-button-background-hover: #b8e1ff !important;
+  --in-content-primary-button-text-color: #06243d !important;
+  --in-content-button-background: #151d2f !important;
+  --in-content-button-background-hover: #1c273d !important;
+  --in-content-button-text-color: #e6effa !important;
+  --in-content-accent-color: #9bd4ff !important;
+  --in-content-accent-color-active: #d4b3e8 !important;
+  --in-content-focus-outline-color: #9bd4ff !important;
+  --in-content-link-color: #9bd4ff !important;
+  --in-content-link-color-hover: #d4b3e8 !important;
+  --in-content-table-background: #101624 !important;
+  --in-content-border-color: rgba(155, 212, 255, 0.22) !important;
+  --background-color-box: #101624 !important;
+  --background-color-canvas: #0b0f19 !important;
+  --text-color: #e6effa !important;
+  --newtab-background-color: #0b0f19 !important;
+  --newtab-background-color-secondary: #101624 !important;
+  --newtab-text-primary-color: #e6effa !important;
+  --newtab-text-secondary-color: #b6c7e8 !important;
+  --newtab-primary-action-background: #9bd4ff !important;
+  --newtab-element-hover-color: #151d2f !important;
+}
+
+@-moz-document url-prefix("about:") {
+  :root,
+  html,
+  body,
+  #categories,
+  .main-content,
+  .sticky-container {
+    background-color: #0b0f19 !important;
+    color: #e6effa !important;
+  }
+
+  .card,
+  .addon.card,
+  .category,
+  groupbox,
+  .dialogBox,
+  search-textbox,
+  input[type="text"],
+  input[type="search"],
+  select,
+  menulist,
+  button {
+    background-color: #101624 !important;
+    color: #e6effa !important;
+    border-color: rgba(155, 212, 255, 0.24) !important;
+  }
+
+  .category[selected],
+  .category[current],
+  button.primary,
+  [is="moz-button"][variant="primary"] {
+    background-color: #123a5c !important;
+    color: #9bd4ff !important;
+    border-color: rgba(155, 212, 255, 0.45) !important;
+  }
+}
+
+* {
+  scrollbar-color: rgba(155, 212, 255, 0.35) #0b0f19;
+  scrollbar-width: thin;
+}

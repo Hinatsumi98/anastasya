@@ -1,0 +1,234 @@
+/* Anastasya Cryo / Snezhnaya — Popups, Bookmark Folders, App Menu & Chrome */
+:root {
+  --anastasya-bg: #0b0f19;
+  --anastasya-abyss: #07090f;
+  --anastasya-surface: #101624;
+  --anastasya-surface-alt: #151d2f;
+  --anastasya-surface-hi: #1c273d;
+  --anastasya-cryo: #9bd4ff;
+  --anastasya-cryo-dim: rgba(155, 212, 255, 0.24);
+  --anastasya-cryo-soft: rgba(155, 212, 255, 0.12);
+  --anastasya-amethyst: #d4b3e8;
+  --anastasya-fg: #e6effa;
+  --anastasya-muted: #6f82a6;
+
+  --lwt-accent-color: #07090f !important;
+  --lwt-accent-color-inactive: #07090f !important;
+  --lwt-text-color: #e6effa !important;
+  --toolbar-bgcolor: #0b0f19 !important;
+  --toolbar-color: #e6effa !important;
+  --toolbar-non-lwt-bgcolor: #0b0f19 !important;
+  --toolbar-non-lwt-textcolor: #e6effa !important;
+  --toolbar-field-background-color: #101624 !important;
+  --toolbar-field-focus-background-color: #151d2f !important;
+  --toolbar-field-color: #e6effa !important;
+  --toolbar-field-focus-color: #e6effa !important;
+  --toolbar-field-border-color: rgba(155, 212, 255, 0.20) !important;
+  --toolbar-field-focus-border-color: #9bd4ff !important;
+  --toolbarbutton-hover-background: rgba(155, 212, 255, 0.12) !important;
+  --toolbarbutton-active-background: rgba(155, 212, 255, 0.22) !important;
+  --tab-selected-bgcolor: #101624 !important;
+  --tab-selected-textcolor: #9bd4ff !important;
+  --tab-loading-fill: #9bd4ff !important;
+  --tab-line-color: #9bd4ff !important;
+  --arrowpanel-background: #101624 !important;
+  --arrowpanel-color: #e6effa !important;
+  --arrowpanel-border-color: rgba(155, 212, 255, 0.30) !important;
+  --panel-background: #101624 !important;
+  --panel-color: #e6effa !important;
+  --panel-border-color: rgba(155, 212, 255, 0.30) !important;
+  --autocomplete-popup-background: #101624 !important;
+  --autocomplete-popup-color: #e6effa !important;
+  --autocomplete-popup-highlight-background: #123a5c !important;
+  --autocomplete-popup-highlight-color: #e6effa !important;
+  --urlbar-box-bgcolor: #151d2f !important;
+  --urlbar-box-hover-bgcolor: #1c273d !important;
+  --urlbar-box-text-color: #e6effa !important;
+  --lwt-sidebar-background-color: #07090f !important;
+  --lwt-sidebar-text-color: #e6effa !important;
+  --sidebar-background-color: #07090f !important;
+  --sidebar-text-color: #e6effa !important;
+  --sidebar-border-color: rgba(155, 212, 255, 0.20) !important;
+  --focus-outline-color: #9bd4ff !important;
+  --in-content-accent-color: #9bd4ff !important;
+  --chrome-content-separator-color: rgba(155, 212, 255, 0.20) !important;
+}
+
+/* Main window, toolbars, bookmarks bar */
+#main-window,
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar {
+  background-color: var(--anastasya-abyss) !important;
+  color: var(--anastasya-fg) !important;
+}
+
+#nav-bar {
+  background-color: var(--anastasya-bg) !important;
+  border-bottom: 1px solid rgba(155, 212, 255, 0.14) !important;
+}
+
+#PersonalToolbar {
+  background-color: var(--anastasya-bg) !important;
+  border-bottom: 1px solid var(--anastasya-cryo-dim) !important;
+}
+
+/* Bookmark toolbar items & folders */
+toolbarbutton.bookmark-item {
+  color: var(--anastasya-fg) !important;
+  border-radius: 6px !important;
+}
+
+toolbarbutton.bookmark-item:hover,
+toolbarbutton.bookmark-item[open="true"] {
+  background-color: var(--anastasya-cryo-soft) !important;
+  color: var(--anastasya-cryo) !important;
+}
+
+/* Tabs */
+.tabbrowser-tab .tab-background {
+  border-radius: 8px !important;
+  margin-block: 3px !important;
+  transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected="true"]) {
+  background-color: var(--anastasya-cryo-soft) !important;
+}
+
+.tabbrowser-tab[selected="true"] > .tab-stack > .tab-background {
+  background: linear-gradient(180deg, rgba(18, 58, 92, 0.72) 0%, #101624 100%) !important;
+  border: 1px solid rgba(155, 212, 255, 0.42) !important;
+  box-shadow: 0 0 8px rgba(155, 212, 255, 0.14) !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-label {
+  color: var(--anastasya-cryo) !important;
+}
+
+.tabbrowser-tab:not([selected="true"]) .tab-label {
+  color: var(--anastasya-muted) !important;
+}
+
+/* URL bar & dropdown */
+#urlbar-background {
+  background-color: var(--anastasya-surface) !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(155, 212, 255, 0.22) !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background,
+#urlbar[open="true"] > #urlbar-background {
+  background-color: var(--anastasya-surface-alt) !important;
+  border-color: var(--anastasya-cryo) !important;
+  box-shadow: 0 0 0 1px rgba(155, 212, 255, 0.30) !important;
+}
+
+.urlbarView {
+  background-color: var(--anastasya-surface) !important;
+  color: var(--anastasya-fg) !important;
+  border-radius: 0 0 10px 10px !important;
+}
+
+.urlbarView-row[selected] {
+  background-color: #123a5c !important;
+  color: var(--anastasya-fg) !important;
+}
+
+/* Bookmark folder popups, context menus, hamburger/app menu, panels */
+menupopup,
+menupopup > menu > menupopup,
+panel,
+panelview,
+.panel-subview-body,
+.menupopup-arrowscrollbox,
+#BMB_bookmarksPopup,
+#PlacesToolbar menuitem,
+#PlacesToolbar menu {
+  appearance: none !important;
+  -moz-appearance: none !important;
+  background-color: var(--anastasya-surface) !important;
+  color: var(--anastasya-fg) !important;
+  border-color: var(--anastasya-cryo-dim) !important;
+}
+
+menupopup,
+panel > .panel-arrowcontainer > .panel-arrowbox > .panel-arrow,
+panelview {
+  background-color: var(--anastasya-surface) !important;
+}
+
+panel .panel-view-container,
+#appMenu-popup .panel-subview-body,
+#widget-overflow-mainView .panel-subview-body {
+  background-color: var(--anastasya-surface) !important;
+  color: var(--anastasya-fg) !important;
+}
+
+menuitem,
+menu,
+.subviewbutton,
+toolbarbutton.subviewbutton {
+  appearance: none !important;
+  color: var(--anastasya-fg) !important;
+  border-radius: 6px !important;
+}
+
+menuitem:hover,
+menu:hover,
+menuitem[_moz-menuactive="true"],
+menu[_moz-menuactive="true"],
+.subviewbutton:hover,
+toolbarbutton.subviewbutton:hover,
+.subviewbutton[selected="true"] {
+  background-color: #123a5c !important;
+  color: var(--anastasya-cryo) !important;
+}
+
+menuitem[disabled="true"],
+.subviewbutton[disabled="true"] {
+  color: var(--anastasya-muted) !important;
+}
+
+menuseparator,
+toolbarseparator,
+.PanelUI-subView toolbarseparator {
+  border-top-color: rgba(155, 212, 255, 0.18) !important;
+  border-bottom-color: transparent !important;
+}
+
+/* Sidebar, find bar, status panel */
+#sidebar-box,
+#sidebar-header,
+#sidebar {
+  background-color: var(--anastasya-abyss) !important;
+  color: var(--anastasya-fg) !important;
+}
+
+#sidebar-splitter {
+  border-color: rgba(155, 212, 255, 0.20) !important;
+  background-color: var(--anastasya-abyss) !important;
+}
+
+findbar {
+  background-color: var(--anastasya-surface) !important;
+  color: var(--anastasya-fg) !important;
+  border-top: 1px solid var(--anastasya-cryo-dim) !important;
+}
+
+#statuspanel-label {
+  background-color: var(--anastasya-surface) !important;
+  color: var(--anastasya-cryo) !important;
+  border: 1px solid var(--anastasya-cryo-dim) !important;
+  border-radius: 6px !important;
+}
+
+.toolbarbutton-1 {
+  color: var(--anastasya-fg) !important;
+  border-radius: 8px !important;
+}
+
+.toolbarbutton-1:hover {
+  background-color: var(--anastasya-cryo-soft) !important;
+}

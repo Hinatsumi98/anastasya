@@ -264,6 +264,32 @@ apply_anastasya_spicetify() {
 showfun apply_anastasya_spicetify
 v apply_anastasya_spicetify
 
+install_anastasya_firefox_theme() {
+  local src_dir="dots-extra/firefox/chrome"
+  if [ ! -d "$src_dir" ]; then
+    return 0
+  fi
+  local -a profiles=()
+  while IFS= read -r prefs; do
+    profiles+=("$(dirname "$prefs")")
+  done < <(find "$HOME/.config/mozilla/firefox" "$HOME/.mozilla/firefox" -maxdepth 2 -name "prefs.js" 2>/dev/null)
+  if (( ${#profiles[@]} == 0 )); then
+    return 0
+  fi
+  for profile in "${profiles[@]}"; do
+    install_dir "$src_dir" "$profile/chrome"
+    grep -q "legacyUserProfileCustomizations.stylesheets" "$profile/user.js" 2>/dev/null || \
+      echo 'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);' >> "$profile/user.js"
+    grep -q "widget.content.gtk-theme-override" "$profile/user.js" 2>/dev/null || \
+      echo 'user_pref("widget.content.gtk-theme-override", "Adwaita-dark");' >> "$profile/user.js"
+    grep -q "browser.theme.dark-private-windows" "$profile/user.js" 2>/dev/null || \
+      echo 'user_pref("browser.theme.dark-private-windows", true);' >> "$profile/user.js"
+  done
+}
+showfun install_anastasya_firefox_theme
+v install_anastasya_firefox_theme
+
+
 
 if [[ ! "$OS_GROUP_ID" == "fedora" ]]; then
   showfun install_google_sans_flex
