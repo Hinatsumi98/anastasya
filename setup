@@ -23,7 +23,7 @@ Syntax:
   $0 <subcommand> [OPTIONS]...
 
 Subcommands:
-  install        (Re)Install/Update Anastasya dotfiles.
+  install        Interactive pick-and-choose installer for Anastasya dotfiles.
                  Note: To update to the latest, manually run \"git stash && git pull\" first.
   install-deps   Run the install step \"1. Install dependencies\"
   install-setups Run the install step \"2. Setup for permissions/services etc\"
@@ -42,9 +42,69 @@ Subcommands:
 For each <subcommand>, use -h for details:
   $0 <subcommand> -h
 
-${STY_BOLD}${STY_CYAN}Repository: ${STY_UNDERLINE}https://github.com/Hinatsumi98/anastasya${STY_RST} ${STY_BOLD}${STY_CYAN}| Upstream wiki: ${STY_UNDERLINE}https://ii.clsty.link${STY_RST}${STY_RST}
+${STY_BOLD}${STY_CYAN}Repository:${STY_UNDERLINE}https://github.com/Hinatsumi98/anastasya${STY_RST}${STY_BOLD}${STY_CYAN}\vert{} Upstream wiki:${STY_UNDERLINE}https://ii.clsty.link${STY_RST}${STY_RST}
 "
 }
+
+select_install_steps() {
+  local -a keys=("greeting" "deps" "setups" "files")
+  local -a selected=()
+
+  if command -v whiptail &>/dev/null; then
+    local choices
+    choices=$(whiptail --title "Anastasya Installer" \
+      --checklist "Use SPACE to toggle steps to install, ENTER to continue:" 14 72 4 \
+      "greeting" "0. Greeting & notes" ON \
+      "deps"     "1. Install dependencies" ON \
+      "setups"   "2. Setup permissions & services" ON \
+      "files"    "3. Copy config files" ON \
+      3>&1 1>&2 2>&3) || {
+        printf "${STY_YELLOW}Install cancelled.${STY_RST}\n"
+        exit 0
+      }
+    for item in $choices; do
+      selected+=("${item//\"/}")
+    done
+  else
+    printf "${STY_BOLD}${STY_CYAN}=== Anastasya Pick-and-Choose Installer ===${STY_RST}\n"
+    printf "  1) 0. Greeting & notes\n"
+    printf "  2) 1. Install dependencies\n"
+    printf "  3) 2. Setup permissions & services\n"
+    printf "  4) 3. Copy config files\n\n"
+    read -rp "Enter numbers to install (e.g. '1 2 4', 'all', or Enter for all): " input
+
+if [[ -z "$input" ]] || [[ "$input" == "all" ]]; then
+      selected=("${keys[@]}")
+    else
+      for num in $input; do
+        if [[ "$num" =~ ^[0-9]+$ ]] && (( num >= 1 && num <= ${#keys[@]} )); then
+          selected+=("${keys[$((num-1))]}")
+        fi
+      done
+    fi
+  fi
+
+  if [[ ${#selected[@]} -eq 0 ]]; then
+    printf "${STY_YELLOW}Nothing selected. Exiting.${STY_RST}\n"
+    exit 0
+  fi
+
+  # Default all to skipped, then enable only what was picked
+  SKIP_ALLGREETING=true
+  SKIP_ALLDEPS=true
+  SKIP_ALLSETUPS=true
+  SKIP_ALLFILES=true
+
+  for step in "${selected[@]}"; do
+    case "$step" in
+      greeting) SKIP_ALLGREETING=false ;;
+      deps)     SKIP_ALLDEPS=false ;;
+      setups)   SKIP_ALLSETUPS=false ;;
+      files)    SKIP_ALLFILES=false ;;
+    esac
+  done
+}
+
 case $1 in
   # Global help
   ""|help|--help|-h)showhelp_global;exit;;
@@ -62,19 +122,24 @@ case $1 in
   *)printf "${STY_RED}Unknown subcommand \"$1\".${STY_RST}\n";showhelp_global;exit 1;;
 esac
 #####################################################################################
-if [[ -f "${SUBCMD_DIR}/options.sh" ]];
-  then source "${SUBCMD_DIR}/options.sh"
+if [[ -f "${SUBCMD_DIR}/options.sh" ]]; then
+  source "${SUBCMD_DIR}/options.sh"
 fi
 case ${SUBCMD_NAME} in
   install)
     for function in ${print_os_group_id_functions[@]}; do
       $function
     done
+    # Show interactive picker unless SKIP_* flags were already passed explicitly
+    if [[ "${SKIP_ALLGREETING}" != true && "${SKIP_ALLDEPS}" != true && "${SKIP_ALLSETUPS}" != true && "${SKIP_ALLFILES}" != true ]]; then
+      select_install_steps
+    fi
     pause
-    # Initialize sudo keepalive for the entire install process
-    sudo_init_keepalive
-    # Set trap to cleanup when this subcommand exits
-    trap sudo_stop_keepalive EXIT INT TERM
+    # Initialize sudo keepalive only if a step that needs sudo is selected
+    if [[ "${SKIP_ALLDEPS}" != true || "${SKIP_ALLSETUPS}" != true ]]; then
+      sudo_init_keepalive
+      trap sudo_stop_keepalive EXIT INT TERM
+    fi
     if [[ "${SKIP_ALLGREETING}" != true ]]; then
       source ${SUBCMD_DIR}/0.greeting.sh
     fi
@@ -93,9 +158,7 @@ case ${SUBCMD_NAME} in
       $function
     done
     pause
-    # Initialize sudo keepalive for dependency installation
     sudo_init_keepalive
-    # Set trap to cleanup when this subcommand exits
     trap sudo_stop_keepalive EXIT INT TERM
     if [[ "${SKIP_ALLDEPS}" != true ]]; then
       source ${SUBCMD_DIR}/1.deps-router.sh
@@ -106,9 +169,7 @@ case ${SUBCMD_NAME} in
       $function
     done
     pause
-    # Initialize sudo keepalive for setup steps
     sudo_init_keepalive
-    # Set trap to cleanup when this subcommand exits
     trap sudo_stop_keepalive EXIT INT TERM
     if [[ "${SKIP_ALLSETUPS}" != true ]]; then
       source ${SUBCMD_DIR}/2.setups.sh
