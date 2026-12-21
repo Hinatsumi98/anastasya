@@ -29,7 +29,7 @@ Subcommands:
   install-setups Run the install step \"2. Setup for permissions/services etc\"
   install-files  Run the install step \"3. Copying config files\"
   resetfirstrun  Reset firstrun state.
-  uninstall      Uninstall Anastasya dotfiles.
+  uninstall      Interactive pick-and-choose uninstaller for Anastasya.
 
   exp-update     (Experimental) Update Anastasya without full reinstall.
   exp-merge      (Experimental) Merge upstream changes with local configs using git rebase.
