@@ -258,15 +258,21 @@ apply_anastasya_spicetify() {
   if ! command -v spicetify >/dev/null 2>&1; then
     return 0
   fi
-  if [ ! -d "/opt/spotify" ] && [ ! -f "$HOME/.config/spicetify/config-xpui.ini" ]; then
+
+  local spicetify_config="${XDG_CONFIG_HOME:-$HOME/.config}/spicetify/config-xpui.ini"
+  if [[ ! -d "/opt/spotify" && ! -d "/usr/share/spotify" && ! -f "$spicetify_config" ]]; then
     return 0
   fi
-  if [ ! -f "$HOME/.config/spicetify/config-xpui.ini" ]; then
+
+  # Initialize config if needed, select Anastasya before the first backup/apply,
+  # then apply once. `backup apply` before selecting the theme applies the old
+  # configuration and can leave the initial backup metadata empty on failure.
+  if [[ ! -f "$spicetify_config" ]]; then
     x spicetify config
   fi
-  x spicetify backup apply
   x spicetify config current_theme Anastasya color_scheme Anastasya inject_theme_js 1 inject_css 1 replace_colors 1 overwrite_assets 1
-  x spicetify apply
+  x spicetify backup apply
+  printf "${STY_CYAN}[$0]: Spicetify Anastasya theme configured. Restart Spotify if it was already open.${STY_RST}\n"
 }
 showfun apply_anastasya_spicetify
 v apply_anastasya_spicetify

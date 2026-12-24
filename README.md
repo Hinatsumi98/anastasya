@@ -116,10 +116,11 @@ cp dots/.local/share/color-schemes/AnastasyaCryo.colors ~/.local/share/color-sch
   * Per-terminal `fastfetch` wrapper in `dots/.config/fish/config.fish` (`kitty-direct` for Kitty, `kitty` for Konsole, `sixel` for Foot) inside `fish_greeting`.
   * Updated `dots/.config/foot/foot.ini` (`[colors]` → `[colors-dark]`) and synced Cryo schemes for `kitty`, `foot`, `konsole` (`Anastasya.colorscheme`), and `starship.toml`.
 * **Spicetify & Kate**
-  * Added `dots/.config/spicetify/Themes/Anastasya/` (`color.ini`, `user.css`) with installer `backup apply` / `apply` hooks.
+  * Added `dots/.config/spicetify/Themes/Anastasya/` (`color.ini`, `user.css`). The installer selects the theme and color scheme before running `spicetify backup apply`; restart Spotify if it was already open.
   * Added `dots/.local/share/org.kde.syntax-highlighting/themes/anastasya-cryo.theme`, `dots/.config/kate/katerc`, and `spicetify-cli` / `kate` checks in `sdata/dist-arch/install-deps.sh`.
 * **Firefox & NightTab**
-  * Added `dots-extra/firefox/chrome/userChrome.css`, `userContent.css`, `dots-extra/firefox/nighttab/anastasya-cryo.json`, and `sdata/subcmd-install/install-nighttab.sh` (hooked into `3.files.sh`).
+  * Added `dots-extra/firefox/chrome/userChrome.css`, `userContent.css`, `dots-extra/firefox/nighttab/anastasya-cryo.json`, and `sdata/subcmd-install/install-nighttab.sh` (hooked into `3.files.sh`). The installer stages the preset at `~/.config/illogical-impulse/nighttab/anastasya-cryo.json` and opens Mozilla Add-ons if NightTab is not installed; Firefox does not install an extension by copying an XPI into a profile directory.
+  * NightTab stores its settings in extension storage, so importing the Cryo preset is an explicit step: open NightTab's Menu → Data → Restore → Import from file, select the staged JSON, and import Theme, Bookmarks, and Settings. The extension's own in-app restore flow is required.
   * Added `firefox` to `sdata/dist-arch/install-deps.sh` and `install_anastasya_firefox_theme()` in `3.files.sh` with profile detection for `~/.config/mozilla/firefox` and `~/.mozilla/firefox` plus `toolkit.legacyUserProfileCustomizations.stylesheets`.
 * **Dolphin & KDE / Qt**
   * Added `dots/.local/share/color-schemes/AnastasyaCryo.colors`, pinned `ColorScheme=AnastasyaCryo` in `dots/.config/dolphinrc` and `dots/.config/kdeglobals`, and updated `dots/.config/darklyrc`.
