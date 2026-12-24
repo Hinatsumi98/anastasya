@@ -16,6 +16,12 @@ x sudo emerge --update --quiet app-eselect/eselect-repository
 x sudo emerge --update --quiet net-misc/rsync
 x sudo emerge --update --quiet app-portage/smart-live-rebuild
 
+# Remove the old dynamic-theme dependency; Anastasya theming is now static.
+if portageq has_version / x11-misc/matugen >/dev/null 2>&1; then
+  try sudo emerge --quiet --deselect x11-misc/matugen
+  v sudo emerge --quiet --unmerge x11-misc/matugen
+fi
+
 if [[ -z $(eselect repository list | grep -E ".*guru \*.*") ]]; then
   v sudo eselect repository enable guru
 fi

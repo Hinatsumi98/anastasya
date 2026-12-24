@@ -21,6 +21,7 @@ For summary:
 - They will be installed to the virtual environment `$ILLOGICAL_IMPULSE_VIRTUAL_ENV`.
 - The default value of `$ILLOGICAL_IMPULSE_VIRTUAL_ENV` is `$XDG_STATE_HOME/quickshell/.venv`.
   - The default value of `$XDG_STATE_HOME` is `$HOME/.local/state`.
+- The installer runs `uv pip sync requirements.txt`, so packages removed from the lockfile (including obsolete dynamic-theme dependencies) are also uninstalled when upgrading.
 - Currently we use `env = ILLOGICAL_IMPULSE_VIRTUAL_ENV, ~/.local/state/quickshell/.venv` in `~/.config/hypr/hyprland/env.lua` to set this environment variable.[^2]
 
 For details: see the function `install-python-packages()` defined in `/sdata/lib/package-installers.sh`.

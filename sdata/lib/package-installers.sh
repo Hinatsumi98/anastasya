@@ -73,10 +73,12 @@ install-python-packages(){
   # we need python 3.12 https://github.com/python-pillow/Pillow/issues/8089
   try uv venv --prompt .venv $(eval echo $ILLOGICAL_IMPULSE_VIRTUAL_ENV) -p 3.12
   x source $(eval echo $ILLOGICAL_IMPULSE_VIRTUAL_ENV)/bin/activate
+  # `uv pip sync` also removes packages that are no longer listed in requirements.txt
+  # (such as the old dynamic-theme Python dependencies).
   if [[ "$INSTALL_VIA_NIX" = true ]]; then
-    x nix-shell ${REPO_ROOT}/sdata/uv/shell.nix --run "uv pip install -r ${REPO_ROOT}/sdata/uv/requirements.txt"
+    x nix-shell ${REPO_ROOT}/sdata/uv/shell.nix --run "uv pip sync ${REPO_ROOT}/sdata/uv/requirements.txt"
   else
-    x uv pip install -r ${REPO_ROOT}/sdata/uv/requirements.txt
+    x uv pip sync ${REPO_ROOT}/sdata/uv/requirements.txt
   fi
   x deactivate
 }

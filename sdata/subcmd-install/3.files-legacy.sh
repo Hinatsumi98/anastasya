@@ -60,6 +60,7 @@ case "${SKIP_HYPRLAND}" in
   true) true;;
   *)
     install_dir__sync dots/.config/hypr/hyprland "$XDG_CONFIG_HOME"/hypr/hyprland
+    install_dir__sync dots/.config/hypr/hyprlock "$XDG_CONFIG_HOME"/hypr/hyprlock
     if [ -f "${XDG_CONFIG_HOME}/hypr/hyprland.conf" ]; then
       mv "${XDG_CONFIG_HOME}/hypr/hyprland.conf" "${XDG_CONFIG_HOME}/hypr/hyprland.conf.old" # disable old config
       echo 'hyprland.conf has been renamed to hyprland.conf.old. This is to allow the new lua config to load.'

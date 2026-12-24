@@ -57,6 +57,11 @@ esac
 # Remove version lock
 v sudo dnf versionlock delete quickshell-git 2>/dev/null
 
+# Remove the old dynamic-theme dependency; Anastasya theming is now static.
+if rpm -q matugen >/dev/null 2>&1; then
+  v sudo dnf remove -y matugen
+fi
+
 # Install yq for parsing config files
 v sudo dnf install yq -y
 

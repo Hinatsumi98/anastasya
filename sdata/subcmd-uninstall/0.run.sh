@@ -126,6 +126,7 @@ MENU_IDS=(
   "fastfetch"
   "system_groups"
   "dependencies"
+  "legacy_theme"
 )
 
 MENU_LABELS=(
@@ -139,6 +140,7 @@ MENU_LABELS=(
   "Fastfetch config & portrait (~/.config/fastfetch)"
   "System groups & i2c-dev.conf (video, i2c, input)"
   "Installed distro packages/dependencies (uninstall-deps.sh)"
+  "Legacy dynamic theming leftovers (matugen, generated colors, GTK CSS)"
 )
 
 declare -a SELECTED
@@ -300,6 +302,11 @@ if [[ "${DO_REMOVE[dependencies]:-0}" -eq 1 ]]; then
   else
     printf "${STY_YELLOW}  Automatic dependency uninstallation is not available for your distro. Skipping...${STY_RST}\n"
   fi
+fi
+
+if [[ "${DO_REMOVE[legacy_theme]:-0}" -eq 1 ]]; then
+  printf "${STY_CYAN}[11] Legacy dynamic theming leftovers...${STY_RST}\n"
+  cleanup_legacy_dynamic_theme "${UNINSTALL_DRY_RUN}"
 fi
 
 echo
