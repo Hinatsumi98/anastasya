@@ -14,7 +14,6 @@ MouseArea {
     id: root
     property int columns: 4
     property real previewCellAspectRatio: 4 / 3
-    property bool useDarkMode: Appearance.m3colors.darkmode
 
     function updateThumbnails() {
         const totalImageMargin = (Appearance.sizes.wallpaperSelectorItemMargins + Appearance.sizes.wallpaperSelectorItemPadding) * 2;
@@ -42,7 +41,7 @@ MouseArea {
 
     function selectWallpaperPath(filePath) {
         if (filePath && filePath.length > 0) {
-            Wallpapers.select(filePath, root.useDarkMode);
+            Wallpapers.select(filePath);
             filterField.text = "";
         }
     }
@@ -356,11 +355,11 @@ MouseArea {
                             IconToolbarButton {
                                 implicitWidth: height
                                 onClicked: {
-                                    Wallpapers.openFallbackPicker(root.useDarkMode);
+                                    Wallpapers.openFallbackPicker();
                                     GlobalStates.wallpaperSelectorOpen = false;
                                 }
                                 altAction: () => {
-                                    Wallpapers.openFallbackPicker(root.useDarkMode);
+                                    Wallpapers.openFallbackPicker();
                                     GlobalStates.wallpaperSelectorOpen = false;
                                     Config.options.wallpaperSelector.useSystemFileDialog = true;
                                 }
@@ -378,15 +377,6 @@ MouseArea {
                                 text: "ifl"
                                 StyledToolTip {
                                     text: Translation.tr("Pick random from this folder")
-                                }
-                            }
-
-                            IconToolbarButton {
-                                implicitWidth: height
-                                onClicked: root.useDarkMode = !root.useDarkMode
-                                text: root.useDarkMode ? "dark_mode" : "light_mode"
-                                StyledToolTip {
-                                    text: Translation.tr("Click to toggle light/dark mode\n(applied when wallpaper is chosen)")
                                 }
                             }
 

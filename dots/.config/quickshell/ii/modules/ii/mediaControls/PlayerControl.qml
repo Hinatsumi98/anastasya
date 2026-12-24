@@ -19,7 +19,6 @@ Item { // Player instance
     property string artDownloadLocation: Directories.coverArt
     property string artFileName: Qt.md5(artUrl)
     property string artFilePath: `${artDownloadLocation}/${artFileName}`
-    property color artDominantColor: ColorUtils.mix((colorQuantizer?.colors[0] ?? Appearance.colors.colPrimary), Appearance.colors.colPrimaryContainer, 0.8) || Appearance.m3colors.m3secondaryContainer
     property bool downloaded: false
     property list<real> visualizerPoints: []
     property real maxVisualizerValue: 1000 // Max value in the data points
@@ -33,15 +32,15 @@ Item { // Player instance
         implicitHeight: 24
 
         property var iconName
-        colBackground: ColorUtils.transparentize(blendedColors.colSecondaryContainer, 1)
-        colBackgroundHover: blendedColors.colSecondaryContainerHover
-        colRipple: blendedColors.colSecondaryContainerActive
+        colBackground: ColorUtils.transparentize(Appearance.colors.colSecondaryContainer, 1)
+        colBackgroundHover: Appearance.colors.colSecondaryContainerHover
+        colRipple: Appearance.colors.colSecondaryContainerActive
 
         contentItem: MaterialSymbol {
             iconSize: Appearance.font.pixelSize.huge
             fill: 1
             horizontalAlignment: Text.AlignHCenter
-            color: blendedColors.colOnSecondaryContainer
+            color: Appearance.colors.colOnSecondaryContainer
             text: iconName
 
             Behavior on color {
@@ -60,10 +59,7 @@ Item { // Player instance
     }
 
     onArtFilePathChanged: {
-        if (root.artUrl.length == 0) {
-            root.artDominantColor = Appearance.m3colors.m3secondaryContainer
-            return;
-        }
+        if (root.artUrl.length == 0) return;
 
         // Binding does not work in Process
         coverArtDownloader.targetFile = root.artUrl 
@@ -83,17 +79,6 @@ Item { // Player instance
         }
     }
 
-    ColorQuantizer {
-        id: colorQuantizer
-        source: root.displayedArtFilePath
-        depth: 0 // 2^0 = 1 color
-        rescaleSize: 1 // Rescale to 1x1 pixel for faster processing
-    }
-
-    property QtObject blendedColors: AdaptedMaterialScheme {
-        color: artDominantColor
-    }
-
     StyledRectangularShadow {
         target: background
     }
@@ -101,7 +86,7 @@ Item { // Player instance
         id: background
         anchors.fill: parent
         anchors.margins: Appearance.sizes.elevationMargin
-        color: ColorUtils.applyAlpha(blendedColors.colLayer0, 1)
+        color: Appearance.colors.colLayer0
         radius: root.radius
 
         layer.enabled: true
@@ -129,7 +114,7 @@ Item { // Player instance
 
             Rectangle {
                 anchors.fill: parent
-                color: ColorUtils.transparentize(blendedColors.colLayer0, 0.3)
+                color: ColorUtils.transparentize(Appearance.colors.colLayer0, 0.3)
                 radius: root.radius
             }
         }
@@ -141,7 +126,7 @@ Item { // Player instance
             points: root.visualizerPoints
             maxVisualizerValue: root.maxVisualizerValue
             smoothing: root.visualizerSmoothing
-            color: blendedColors.colPrimary
+            color: Appearance.colors.colPrimary
         }
 
         RowLayout {
@@ -154,7 +139,7 @@ Item { // Player instance
                 Layout.fillHeight: true
                 implicitWidth: height
                 radius: Appearance.rounding.verysmall
-                color: ColorUtils.transparentize(blendedColors.colLayer1, 0.5)
+                color: ColorUtils.transparentize(Appearance.colors.colLayer1, 0.5)
 
                 layer.enabled: true
                 layer.effect: OpacityMask {
@@ -188,7 +173,7 @@ Item { // Player instance
                     id: trackTitle
                     Layout.fillWidth: true
                     font.pixelSize: Appearance.font.pixelSize.large
-                    color: blendedColors.colOnLayer0
+                    color: Appearance.colors.colOnLayer0
                     elide: Text.ElideRight
                     text: StringUtils.cleanMusicTitle(root.player?.trackTitle) || "Untitled"
                     animateChange: true
@@ -199,7 +184,7 @@ Item { // Player instance
                     id: trackArtist
                     Layout.fillWidth: true
                     font.pixelSize: Appearance.font.pixelSize.smaller
-                    color: blendedColors.colSubtext
+                    color: Appearance.colors.colSubtext
                     elide: Text.ElideRight
                     text: root.player?.trackArtist
                     animateChange: true
@@ -217,7 +202,7 @@ Item { // Player instance
                         anchors.bottomMargin: 5
                         anchors.left: parent.left
                         font.pixelSize: Appearance.font.pixelSize.small
-                        color: blendedColors.colSubtext
+                        color: Appearance.colors.colSubtext
                         elide: Text.ElideRight
                         text: `${StringUtils.friendlyTimeForSeconds(root.player?.position)} / ${StringUtils.friendlyTimeForSeconds(root.player?.length)}`
                     }
@@ -243,9 +228,9 @@ Item { // Player instance
                                 active: root.player?.canSeek ?? false
                                 sourceComponent: StyledSlider { 
                                     configuration: StyledSlider.Configuration.Wavy
-                                    highlightColor: blendedColors.colPrimary
-                                    trackColor: blendedColors.colSecondaryContainer
-                                    handleColor: blendedColors.colPrimary
+                                    highlightColor: Appearance.colors.colPrimary
+                                    trackColor: Appearance.colors.colSecondaryContainer
+                                    handleColor: Appearance.colors.colPrimary
                                     value: root.player?.position / root.player?.length
                                     onMoved: {
                                         root.player.position = value * root.player.length;
@@ -263,8 +248,8 @@ Item { // Player instance
                                 active: !(root.player?.canSeek ?? false)
                                 sourceComponent: StyledProgressBar { 
                                     wavy: root.player?.isPlaying
-                                    highlightColor: blendedColors.colPrimary
-                                    trackColor: blendedColors.colSecondaryContainer
+                                    highlightColor: Appearance.colors.colPrimary
+                                    trackColor: Appearance.colors.colSecondaryContainer
                                     value: root.player?.position / root.player?.length
                                 }
                             }
@@ -288,15 +273,15 @@ Item { // Player instance
                         downAction: () => root.player.togglePlaying();
 
                         buttonRadius: root.player?.isPlaying ? Appearance?.rounding.normal : size / 2
-                        colBackground: root.player?.isPlaying ? blendedColors.colPrimary : blendedColors.colSecondaryContainer
-                        colBackgroundHover: root.player?.isPlaying ? blendedColors.colPrimaryHover : blendedColors.colSecondaryContainerHover
-                        colRipple: root.player?.isPlaying ? blendedColors.colPrimaryActive : blendedColors.colSecondaryContainerActive
+                        colBackground: root.player?.isPlaying ? Appearance.colors.colPrimary : Appearance.colors.colSecondaryContainer
+                        colBackgroundHover: root.player?.isPlaying ? Appearance.colors.colPrimaryHover : Appearance.colors.colSecondaryContainerHover
+                        colRipple: root.player?.isPlaying ? Appearance.colors.colPrimaryActive : Appearance.colors.colSecondaryContainerActive
 
                         contentItem: MaterialSymbol {
                             iconSize: Appearance.font.pixelSize.huge
                             fill: 1
                             horizontalAlignment: Text.AlignHCenter
-                            color: root.player?.isPlaying ? blendedColors.colOnPrimary : blendedColors.colOnSecondaryContainer
+                            color: root.player?.isPlaying ? Appearance.colors.colOnPrimary : Appearance.colors.colOnSecondaryContainer
                             text: root.player?.isPlaying ? "pause" : "play_arrow"
 
                             Behavior on color {

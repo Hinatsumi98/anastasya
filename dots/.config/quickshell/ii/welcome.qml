@@ -31,7 +31,6 @@ ApplicationWindow {
     title: Translation.tr("Anastasya Welcome")
 
     Component.onCompleted: {
-        MaterialThemeLoader.reapplyTheme();
         Config.readWriteDelay = 0 // Welcome app always only sets one var at a time so delay isn't needed
     }
 
@@ -268,16 +267,6 @@ ApplicationWindow {
                     icon: "format_paint"
                     title: Translation.tr("Style & wallpaper")
 
-                    ButtonGroup {
-                        Layout.alignment: Qt.AlignHCenter
-                        LightDarkPreferenceButton {
-                            dark: false
-                        }
-                        LightDarkPreferenceButton {
-                            dark: true
-                        }
-                    }
-
                     RowLayout {
                         Layout.alignment: Qt.AlignHCenter
                         RippleButtonWithIcon {
@@ -334,7 +323,7 @@ ApplicationWindow {
 
                     NoticeBox {
                         Layout.fillWidth: true
-                        text: Translation.tr("Change any time later with /dark, /light, /wallpaper in the launcher\nIf the shell's colors aren't changing:\n    1. Open the right sidebar with Super+N\n    2. Click \"Reload Hyprland & Quickshell\" in the top-right corner")
+                        text: Translation.tr("Change any time later with /wallpaper in the launcher\nIf the shell needs a refresh:\n    1. Open the right sidebar with Super+N\n    2. Click \"Reload Hyprland & Quickshell\" in the top-right corner")
                     }
                 }
 

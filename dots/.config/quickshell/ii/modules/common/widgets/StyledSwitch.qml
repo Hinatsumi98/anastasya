@@ -10,8 +10,8 @@ Switch {
     property real scale: 0.75 // Default in m3 spec is huge af
     implicitHeight: 32 * root.scale
     implicitWidth: 52 * root.scale
-    property color activeColor: Appearance?.colors.colPrimary ?? "#685496"
-    property color inactiveColor: Appearance?.colors.colSurfaceContainerHighest ?? "#45464F"
+    property color activeColor: Appearance?.colors.colPrimary ?? "#9bd4ff"
+    property color inactiveColor: Appearance?.colors.colSurfaceContainerHighest ?? "#25324d"
 
     PointingHandInteraction {}
 

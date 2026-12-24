@@ -30,65 +30,67 @@ Singleton {
     }
     lightColors: QtObject {
         id: lightColors
-        property color bgPanelBody: "#F2F2F2"
-        property color bgPanelSeparator: "#E0E0E0"
-        property color bg0: "#EEEEEE"
-        property color bg0Border: '#BEBEBE'
-        property color bg1Base: "#F7F7F7"
-        property color bg1: "#F7F7F7"
-        property color bg1Hover: "#F7F7F7"
-        property color bg1Active: '#EFEFEF'
-        property color bg1Border: '#E9E9E9'
-        property color bg2: "#FBFBFB"
-        property color bg2Base: "#FBFBFB"
-        property color bg2Hover: '#ffffff'
-        property color bg2Active: '#eeeeee'
-        property color bg2Border: '#E0E0E0'
-        property color subfg: "#5C5C5C"
-        property color fg: "#000000"
-        property color fg1: "#626262"
-        property color inactiveIcon: "#C4C4C4"
-        property color controlBgInactive: '#555458'
-        property color controlBg: '#807F85'
-        property color controlBgHover: '#57575B'
-        property color controlFg: "#FFFFFF"
-        property color accentUnfocused: "#848484"
-        property color link: "#235CCF"
-        property color inputBg: ColorUtils.transparentize(bg0, 0.4)
+        // Anastasya is always dark; light colors mirror the static Cryo palette.
+        property color bgPanelBody: "#101624"
+        property color bgPanelSeparator: "#0b0f19"
+        property color bg0: "#0b0f19"
+        property color bg0Border: "#2e3a54"
+        property color bg1Base: "#151d2f"
+        property color bg1: "#151d2f"
+        property color bg1Hover: "#1c273d"
+        property color bg1Active: "#101624"
+        property color bg1Border: "#2e3a54"
+        property color bg2: "#1c273d"
+        property color bg2Base: "#1c273d"
+        property color bg2Hover: "#25324d"
+        property color bg2Active: "#151d2f"
+        property color bg2Border: "#2e3a54"
+        property color subfg: "#b6c7e8"
+        property color fg: "#e6effa"
+        property color fg1: "#d6eeff"
+        property color inactiveIcon: "#485978"
+        property color controlBgInactive: "#2a3b59"
+        property color controlBg: "#6f82a6"
+        property color controlBgHover: "#b6c7e8"
+        property color controlFg: "#0b0f19"
+        property color accentUnfocused: "#485978"
+        property color link: "#9bd4ff"
+        property color inputBg: ColorUtils.transparentize(bg0, 0.5)
     }
     darkColors: QtObject {
         id: darkColors
-        property color bgPanelBody: '#242424'
-        property color bgPanelSeparator: "#191919"
-        property color bg0: "#1C1C1C"
-        property color bg0Border: "#404040"
-        property color bg1Base: '#2C2C2C'
-        property color bg1: '#2C2C2C'
-        property color bg1Hover: "#292929"
-        property color bg1Active: '#252525'
-        property color bg1Border: '#bebebe'
-        property color bg2Base: "#313131"
-        property color bg2: '#313131'
-        property color bg2Hover: '#363636'
-        property color bg2Active: '#2B2B2B'
-        property color bg2Border: '#404040'
-        property color subfg: "#CED1D7"
-        property color fg: "#FFFFFF"
-        property color fg1: "#D1D1D1"
-        property color inactiveIcon: "#494949"
-        property color controlBgInactive: "#CDCECF"
-        property color controlBg: "#9B9B9B"
-        property color controlBgHover: "#CFCED1"
-        property color controlFg: "#454545"
-        property color accentUnfocused: "#989898"
-        property color link: "#A7C9FC"
+        // Anastasya (The Tsaritsa / Snezhnaya Cryo) obsidian-winter layers
+        property color bgPanelBody: "#101624"
+        property color bgPanelSeparator: "#0b0f19"
+        property color bg0: "#0b0f19"
+        property color bg0Border: "#2e3a54"
+        property color bg1Base: "#151d2f"
+        property color bg1: "#151d2f"
+        property color bg1Hover: "#1c273d"
+        property color bg1Active: "#101624"
+        property color bg1Border: "#2e3a54"
+        property color bg2Base: "#1c273d"
+        property color bg2: "#1c273d"
+        property color bg2Hover: "#25324d"
+        property color bg2Active: "#151d2f"
+        property color bg2Border: "#2e3a54"
+        property color subfg: "#b6c7e8"
+        property color fg: "#e6effa"
+        property color fg1: "#d6eeff"
+        property color inactiveIcon: "#485978"
+        property color controlBgInactive: "#2a3b59"
+        property color controlBg: "#6f82a6"
+        property color controlBgHover: "#b6c7e8"
+        property color controlFg: "#0b0f19"
+        property color accentUnfocused: "#485978"
+        property color link: "#9bd4ff"
         property color inputBg: ColorUtils.transparentize(darkColors.bg0, 0.5)
     }
     colors: QtObject {
         id: colors
         // Special
-        property color shadow: ColorUtils.transparentize('#161616', 0.62)
-        property color ambientShadow: ColorUtils.transparentize("#000000", 0.75)
+        property color shadow: ColorUtils.transparentize('#07090f', 0.62)
+        property color ambientShadow: ColorUtils.transparentize("#07090f", 0.75)
         property color bgPanelFooterBase: root.dark ? root.darkColors.bg0 : root.lightColors.bg0
         property color bgPanelFooterBackground: ColorUtils.transparentize(root.dark ? root.darkColors.bg0 : root.lightColors.bg0, root.panelBackgroundTransparency)
         property color bgPanelFooter: ColorUtils.transparentize(bgPanelFooterBackground, root.panelLayerTransparency)
@@ -123,15 +125,15 @@ Singleton {
         property color controlBgHover: root.dark ? root.darkColors.controlBgHover : root.lightColors.controlBgHover
         property color controlFg: root.dark ? root.darkColors.controlFg : root.lightColors.controlFg
         property color inputBg: root.dark ? root.darkColors.inputBg : root.lightColors.inputBg
-        property color danger: "#C42B1C"
-        property color dangerActive: "#B62D1F"
-        property color warning: "#FF9900"
+        property color danger: "#ff8a9e"
+        property color dangerActive: "#e05a73"
+        property color warning: "#dec28b"
         // Accent
         property color accent: Appearance.colors.colPrimary
         property color accentHover: Appearance.colors.colPrimaryHover
         property color accentActive: Appearance.colors.colPrimaryActive
         property color accentUnfocused: root.dark ? root.darkColors.accentUnfocused : root.lightColors.accentUnfocused
-        property color accentFg: ColorUtils.isDark(accent) ? "#FFFFFF" : "#000000"
+        property color accentFg: ColorUtils.isDark(accent) ? "#e6effa" : "#06243d"
         property color selection: Appearance.colors.colPrimaryContainer
         property color selectionFg: Appearance.colors.colOnPrimaryContainer
     }

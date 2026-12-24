@@ -37,11 +37,11 @@ Button {
     implicitHeight: (root.down && bounce) ? clickedHeight : baseHeight
 
     property color colBackground: ColorUtils.transparentize(colBackgroundHover, 1) || "transparent"
-    property color colBackgroundHover: Appearance?.colors.colLayer1Hover ?? "#E5DFED"
-    property color colBackgroundActive: Appearance?.colors.colLayer1Active ?? "#D6CEE2"
-    property color colBackgroundToggled: Appearance?.colors.colPrimary ?? "#65558F"
-    property color colBackgroundToggledHover: Appearance?.colors.colPrimaryHover ?? "#77699C"
-    property color colBackgroundToggledActive: Appearance?.colors.colPrimaryActive ?? "#D6CEE2"
+    property color colBackgroundHover: Appearance?.colors.colLayer1Hover ?? "#1c273d"
+    property color colBackgroundActive: Appearance?.colors.colLayer1Active ?? "#25324d"
+    property color colBackgroundToggled: Appearance?.colors.colPrimary ?? "#9bd4ff"
+    property color colBackgroundToggledHover: Appearance?.colors.colPrimaryHover ?? "#b6c7e8"
+    property color colBackgroundToggledActive: Appearance?.colors.colPrimaryActive ?? "#d4b3e8"
 
     property real radius: root.down ? root.buttonRadiusPressed : root.buttonRadius
     property real leftRadius: root.down ? root.buttonRadiusPressed : root.buttonRadius

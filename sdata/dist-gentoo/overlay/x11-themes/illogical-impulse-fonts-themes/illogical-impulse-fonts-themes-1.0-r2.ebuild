@@ -19,7 +19,6 @@ RDEPEND="
 	app-shells/fish
 	media-libs/fontconfig
 	x11-terms/kitty
-	x11-misc/matugen
 	media-fonts/space-grotesk
 	app-shells/starship
 	media-fonts/nerdfonts[jetbrainsmono]

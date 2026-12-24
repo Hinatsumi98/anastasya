@@ -44,7 +44,7 @@ ForegroundInactive=#6f82a6
 ForegroundLink=#9bd4ff
 ForegroundNegative=#ff8a9e
 ForegroundNeutral=#dec28b
-ForegroundNormal=#c8d6eb
+ForegroundNormal=#e6effa
 ForegroundPositive=#8ee3d4
 ForegroundVisited=#d4b3e8
 
@@ -58,7 +58,7 @@ ForegroundInactive=#6f82a6
 ForegroundLink=#9bd4ff
 ForegroundNegative=#ff8a9e
 ForegroundNeutral=#dec28b
-ForegroundNormal=#c8d6eb
+ForegroundNormal=#e6effa
 ForegroundPositive=#8ee3d4
 ForegroundVisited=#d4b3e8
 
@@ -72,7 +72,7 @@ ForegroundInactive=#6f82a6
 ForegroundLink=#9bd4ff
 ForegroundNegative=#ff8a9e
 ForegroundNeutral=#dec28b
-ForegroundNormal=#c8d6eb
+ForegroundNormal=#e6effa
 ForegroundPositive=#8ee3d4
 ForegroundVisited=#d4b3e8
 
@@ -82,13 +82,13 @@ BackgroundNormal=#9bd4ff
 DecorationFocus=#9bd4ff
 DecorationHover=#b6c7e8
 ForegroundActive=#06243d
-ForegroundInactive=#06243d
-ForegroundLink=#004b73
-ForegroundNegative=#920023
-ForegroundNeutral=#753400
+ForegroundInactive=#2c628f
+ForegroundLink=#06243d
+ForegroundNegative=#7d1128
+ForegroundNeutral=#55346e
 ForegroundNormal=#06243d
-ForegroundPositive=#005228
-ForegroundVisited=#74009f
+ForegroundPositive=#07332c
+ForegroundVisited=#55346e
 
 [Colors:Tooltip]
 BackgroundAlternate=#1c273d
@@ -128,13 +128,12 @@ ForegroundInactive=#6f82a6
 ForegroundLink=#9bd4ff
 ForegroundNegative=#ff8a9e
 ForegroundNeutral=#dec28b
-ForegroundNormal=#c8d6eb
+ForegroundNormal=#e6effa
 ForegroundPositive=#8ee3d4
 ForegroundVisited=#d4b3e8
 
 [General]
-ColorScheme=MaterialYouDark
-ColorSchemeHash=3c0cecefbea43cdb8fe3da156e4a106f7384a526
+ColorScheme=AnastasyaCryo
 LastUsedCustomAccentColor=155,212,255
 XftHintStyle=hintslight
 TerminalApplication=kitty -1
@@ -176,9 +175,9 @@ Theme=freedesktop
 
 [WM]
 activeBackground=16,22,36
-activeBlend=252,252,252
+activeBlend=155,212,255
 activeForeground=230,239,250
 inactiveBackground=28,39,61
 activeFont=Google Sans Flex,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
-inactiveBlend=161,169,177
+inactiveBlend=111,130,166
 inactiveForeground=176,192,217

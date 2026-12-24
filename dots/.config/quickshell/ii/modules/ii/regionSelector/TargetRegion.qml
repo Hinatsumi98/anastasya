@@ -10,7 +10,7 @@ Rectangle {
     id: root
     required property var clientDimensions
 
-    property color colBackground: Qt.alpha("#88111111", 0.9)
+    property color colBackground: Qt.alpha("#8807090f", 0.9)
     property color colForeground: "#ddffffff"
     property bool showLabel: Config.options.regionSelector.targetRegions.showLabel
     property bool showIcon: false

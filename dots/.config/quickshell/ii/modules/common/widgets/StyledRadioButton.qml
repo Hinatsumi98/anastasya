@@ -13,8 +13,8 @@ RadioButton {
     padding: 4
     implicitHeight: contentItem.implicitHeight + padding * 2
     property string description
-    property color activeColor: Appearance?.colors.colPrimary ?? "#685496"
-    property color inactiveColor: Appearance?.m3colors.m3onSurfaceVariant ?? "#45464F"
+    property color activeColor: Appearance?.colors.colPrimary ?? "#9bd4ff"
+    property color inactiveColor: Appearance?.m3colors.m3onSurfaceVariant ?? "#b0c0d9"
 
     PointingHandInteraction {}
 

@@ -164,8 +164,7 @@ packages = [
 
 [groups.illogical-impulse]
 packages = [
-    "quickshell-git",
-    "matugen"
+    "quickshell-git"
 ]
 
 # Screencapture

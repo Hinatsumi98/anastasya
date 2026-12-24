@@ -21,7 +21,7 @@ For summary:
 - They will be installed to the virtual environment `$ILLOGICAL_IMPULSE_VIRTUAL_ENV`.
 - The default value of `$ILLOGICAL_IMPULSE_VIRTUAL_ENV` is `$XDG_STATE_HOME/quickshell/.venv`.
   - The default value of `$XDG_STATE_HOME` is `$HOME/.local/state`.
-- Currently we use `env = ILLOGICAL_IMPULSE_VIRTUAL_ENV, ~/.local/state/quickshell/.venv` in `~/.config/hypr/hyprland/env.conf` to set this environment variable.[^2]
+- Currently we use `env = ILLOGICAL_IMPULSE_VIRTUAL_ENV, ~/.local/state/quickshell/.venv` in `~/.config/hypr/hyprland/env.lua` to set this environment variable.[^2]
 
 For details: see the function `install-python-packages()` defined in `/sdata/lib/package-installers.sh`.
 
@@ -119,19 +119,18 @@ Inside a bash script,
 **Example:**
 
 For running a python script,
-take `generate_colors_material.py` as example:
+take `thumbgen.py` as example:
 ```bash
 source "$(eval echo $ILLOGICAL_IMPULSE_VIRTUAL_ENV)/bin/activate"
-python3 "$SCRIPT_DIR/generate_colors_material.py" "${generate_colors_material_args[@]}" \
-  > "$STATE_DIR"/user/generated/material_colors.scss
-"$SCRIPT_DIR"/applycolor.sh
+GIO_USE_VFS=local python3 "$SCRIPT_DIR/thumbgen.py" "$@"
+deactivate
 ```
 
-For running a python script provided by python package,
-take `kde-material-you-colors` as example:
+For running a console command provided by a python package, use the same
+activate/run/deactivate pattern:
 ```bash
 source "$(eval echo $ILLOGICAL_IMPULSE_VIRTUAL_ENV)/bin/activate"
-kde-material-you-colors "$mode_flag" --color "$color" -sv "$sv_num"
+some-package-command --flag value
 deactivate
 ```
 

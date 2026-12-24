@@ -96,7 +96,7 @@ hl.config({
             range = 24,
             offset = {0, 3},
             render_power = 4,
-            color = "rgba(05081288)"
+            color = "rgba(07090f88)"
 
         },
         -- Dim

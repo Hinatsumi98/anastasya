@@ -264,47 +264,6 @@ def draw_largest_region(image_path, center, size, output_path='output.png', scre
     cv2.imwrite(output_path, img)
     # print removed for quieter operation
 
-def get_dominant_color(image_path, x, y, w, h, screen_width=None, screen_height=None, screen_mode="fill"):
-    img = cv2.imread(image_path)
-    if img is None:
-        raise FileNotFoundError(f"Image not found: {image_path}")
-    orig_h, orig_w = img.shape[:2]
-    if screen_width is not None and screen_height is not None:
-        scale_w = screen_width / orig_w
-        scale_h = screen_height / orig_h
-        if screen_mode == "fill":
-            scale = max(scale_w, scale_h)
-        else:
-            scale = min(scale_w, scale_h)
-        new_w = int(orig_w * scale)
-        new_h = int(orig_h * scale)
-        img = cv2.resize(img, (new_w, new_h), interpolation=cv2.INTER_LANCZOS4)
-        img = center_crop(img, screen_width, screen_height)
-    # Ensure region is within bounds
-    x = max(0, x)
-    y = max(0, y)
-    w = max(1, min(w, img.shape[1] - x))
-    h = max(1, min(h, img.shape[0] - y))
-    region = img[y:y+h, x:x+w]
-    if region.size == 0 or region.shape[0] == 0 or region.shape[1] == 0:
-        return [0, 0, 0]
-    region = region.reshape((-1, 3))
-    # Filter out black pixels (optional, improves accuracy for some images)
-    non_black = region[np.any(region > 10, axis=1)]
-    if non_black.shape[0] == 0:
-        non_black = region
-    region = np.float32(non_black)
-    if region.shape[0] < 3:
-        return [int(x) for x in np.mean(region, axis=0)]
-    # K-means to find dominant color
-    criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 10, 1.0)
-    K = min(3, region.shape[0])
-    _, labels, centers = cv2.kmeans(region, K, None, criteria, 10, cv2.KMEANS_RANDOM_CENTERS)
-    counts = np.bincount(labels.flatten())
-    dominant = centers[np.argmax(counts)]
-    # Reverse from BGR to RGB
-    return [int(x) for x in reversed(dominant)]
-
 def main():
     parser = argparse.ArgumentParser(description="Find least busy region in an image and output a JSON. Made for determining a suitable position for a wallpaper widget.")
     parser.add_argument("image_path", help="Path to the input image")
@@ -340,23 +299,12 @@ def main():
         if center:
             if args.visual_output:
                 draw_largest_region(args.image_path, center, size, screen_width=args.screen_width, screen_height=args.screen_height, screen_mode=args.screen_mode)
-            # Extract dominant color
-            cx, cy = center
-            region_w, region_h = size
-            x1 = cx - region_w // 2
-            y1 = cy - region_h // 2
-            dominant_color = get_dominant_color(
-                args.image_path, x1, y1, region_w, region_h,
-                screen_width=args.screen_width, screen_height=args.screen_height, screen_mode=args.screen_mode
-            )
-            dominant_color_hex = '#{:02x}{:02x}{:02x}'.format(*dominant_color)
             print(json.dumps({
                 "center_x": center[0],
                 "center_y": center[1],
                 "width": size[0],
                 "height": size[1],
-                "variance": var,
-                "dominant_color": dominant_color_hex
+                "variance": var
             }))
         else:
             print(json.dumps({"error": "No region found under the threshold."}))
@@ -380,18 +328,12 @@ def main():
     # Output JSON with center point
     center_x = coords[0] + args.width // 2
     center_y = coords[1] + args.height // 2
-    dominant_color = get_dominant_color(
-        args.image_path, coords[0], coords[1], args.width, args.height,
-        screen_width=args.screen_width, screen_height=args.screen_height, screen_mode=args.screen_mode
-    )
-    dominant_color_hex = '#{:02x}{:02x}{:02x}'.format(*dominant_color)
     print(json.dumps({
         "center_x": center_x,
         "center_y": center_y,
         "width": args.width,
         "height": args.height,
-        "variance": variance,
-        "dominant_color": dominant_color_hex
+        "variance": variance
     }))
 
 if __name__ == "__main__":

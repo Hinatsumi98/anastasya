@@ -97,7 +97,6 @@ quickshell, home_attrs, ... }:
       #fish (Currently install via system PM; TODO: should install via nix in future when authentication problem fixed)
       fontconfig #fontconfig
       kitty #kitty (Used in fuzzel, Hyprland, kdeglobals and Quickshell config; kitty config is also included as dots)
-      matugen #matugen-bin (Used in Quickshell)
       #otf-space-grotesk (TODO: Not available as Nixpkg)
       starship #starship
       nerd-fonts.jetbrains-mono #ttf-jetbrains-mono-nerd

@@ -17,8 +17,8 @@ RippleButton { // Expand button
 
     buttonRadius: Appearance.rounding.full
     colBackground: ColorUtils.mix(Appearance?.colors.colLayer2, Appearance?.colors.colLayer2Hover, 0.5)
-    colBackgroundHover: Appearance?.colors.colLayer2Hover ?? "#E5DFED"
-    colRipple: Appearance?.colors.colLayer2Active ?? "#D6CEE2"
+    colBackgroundHover: Appearance?.colors.colLayer2Hover ?? "#1c273d"
+    colRipple: Appearance?.colors.colLayer2Active ?? "#25324d"
 
     contentItem: Item {
         anchors.centerIn: parent

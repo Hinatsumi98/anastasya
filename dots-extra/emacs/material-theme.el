@@ -1,123 +1,98 @@
-;;; material-theme.el --- Theme using Matugen SCSS variables
+;;; material-theme.el --- Anastasya (The Tsaritsa / Snezhnaya Cryo) static theme
 
-;; Copyright (C) 2025 
+;; Copyright (C) 2025
 
-;; Author: Generated (Improved)
-;; Version: 1.2
+;; Author: Generated (Improved); Anastasya palette adaptation
+;; Version: 1.3
 ;; Package-Requires: ((emacs "24.1"))
 ;; Keywords: faces
 
 ;;; Commentary:
 
-;; A theme using Matugen SCSS variables with quality of life improvements:
+;; A static Anastasya (Genshin Impact / Snezhnaya Cryo) theme:
 ;; - Better source block distinction
 ;; - Improved text visibility when selected
 ;; - Refined org-mode styling with hidden asterisks
 ;; - Enhanced contrast and readability
 ;; - Seamless integration of source blocks with consistent styling
+;;
+;; Colors are defined directly from the Anastasya palette; no generated
+;; theme or SCSS files are read at runtime.
 
 ;;; Code:
 
-(deftheme material "Theme using Matugen SCSS variables with quality of life improvements.")
+(deftheme material "Anastasya Cryo static theme.")
 
-;; Define function to read SCSS variables
-(defun material-get-color-from-scss (var-name)
-  "Extract color value for VAR-NAME from material_colors.scss file."
-  (let* ((scss-file (expand-file-name "~/.local/state/quickshell/user/generated/material_colors.scss"))
-         (scss-content (with-temp-buffer
-                         (insert-file-contents scss-file)
-                         (buffer-string)))
-         (var-pattern (concat "\\$" var-name ":\\s-+\\(#[0-9a-fA-F]\\{6\\}\\);"))
-         (match (string-match var-pattern scss-content)))
-    (if match
-        (match-string 1 scss-content)
-      (message "Could not find color variable: %s" var-name)
-      "#000000")))
-
-;; Define function to adjust color brightness
-(defun material-adjust-color (hex-color factor)
-  "Adjust HEX-COLOR brightness by FACTOR (0-2).
-Values < 1 darken, values > 1 lighten."
-  (let* ((r (string-to-number (substring hex-color 1 3) 16))
-         (g (string-to-number (substring hex-color 3 5) 16))
-         (b (string-to-number (substring hex-color 5 7) 16))
-         (adjust-channel (lambda (channel)
-                           (max 0 (min 255 (round (* channel factor))))))
-         (new-r (funcall adjust-channel r))
-         (new-g (funcall adjust-channel g))
-         (new-b (funcall adjust-channel b)))
-    (format "#%02x%02x%02x" new-r new-g new-b)))
-
-;; Define all the color variables
-(let* ((bg (material-get-color-from-scss "background"))
-      (err (material-get-color-from-scss "error"))
-      (err-container (material-get-color-from-scss "errorContainer"))
-      (inverse-on-surface (material-get-color-from-scss "inverseOnSurface"))
-      (inverse-primary (material-get-color-from-scss "inversePrimary"))
-      (inverse-surface (material-get-color-from-scss "inverseSurface"))
-      (on-background (material-get-color-from-scss "onBackground"))
-      (on-err (material-get-color-from-scss "onError"))
-      (on-err-container (material-get-color-from-scss "onErrorContainer"))
-      (on-primary (material-get-color-from-scss "onPrimary"))
-      (on-primary-container (material-get-color-from-scss "onPrimaryContainer"))
-      (on-primary-fixed (material-get-color-from-scss "onPrimaryFixed"))
-      (on-primary-fixed-variant (material-get-color-from-scss "onPrimaryFixedVariant"))
-      (on-secondary (material-get-color-from-scss "onSecondary"))
-      (on-secondary-container (material-get-color-from-scss "onSecondaryContainer"))
-      (on-secondary-fixed (material-get-color-from-scss "onSecondaryFixed"))
-      (on-secondary-fixed-variant (material-get-color-from-scss "onSecondaryFixedVariant"))
-      (on-surface (material-get-color-from-scss "onSurface"))
-      (on-surface-variant (material-get-color-from-scss "onSurfaceVariant"))
-      (on-tertiary (material-get-color-from-scss "onTertiary"))
-      (on-tertiary-container (material-get-color-from-scss "onTertiaryContainer"))
-      (on-tertiary-fixed (material-get-color-from-scss "onTertiaryFixed"))
-      (on-tertiary-fixed-variant (material-get-color-from-scss "onTertiaryFixedVariant"))
-      (outline-color (material-get-color-from-scss "outline"))
-      (outline-variant (material-get-color-from-scss "outlineVariant"))
-      (primary (material-get-color-from-scss "primary"))
-      (primary-container (material-get-color-from-scss "primaryContainer"))
-      (primary-fixed (material-get-color-from-scss "primaryFixed"))
-      (primary-fixed-dim (material-get-color-from-scss "primaryFixedDim"))
-      (scrim (material-get-color-from-scss "scrim"))
-      (secondary (material-get-color-from-scss "secondary"))
-      (secondary-container (material-get-color-from-scss "secondaryContainer"))
-      (secondary-fixed (material-get-color-from-scss "secondaryFixed"))
-      (secondary-fixed-dim (material-get-color-from-scss "secondaryFixedDim"))
-      (shadow (material-get-color-from-scss "shadow"))
-      (surface (material-get-color-from-scss "surface"))
-      (surface-bright (material-get-color-from-scss "surfaceBright"))
-      (surface-container (material-get-color-from-scss "surfaceContainer"))
-      (surface-container-high (material-get-color-from-scss "surfaceContainerHigh"))
-      (surface-container-highest (material-get-color-from-scss "surfaceContainerHighest"))
-      (surface-container-low (material-get-color-from-scss "surfaceContainerLow"))
-      (surface-container-lowest (material-get-color-from-scss "surfaceContainerLowest"))
-      (surface-dim (material-get-color-from-scss "surfaceDim"))
-      (surface-tint (material-get-color-from-scss "surfaceTint"))
-      (surface-variant (material-get-color-from-scss "surfaceVariant"))
-      (tertiary (material-get-color-from-scss "tertiary"))
-      (tertiary-container (material-get-color-from-scss "tertiaryContainer"))
-      (tertiary-fixed (material-get-color-from-scss "tertiaryFixed"))
-      (tertiary-fixed-dim (material-get-color-from-scss "tertiaryFixedDim"))
-      (success (material-get-color-from-scss "success"))
-      (on-success (material-get-color-from-scss "onSuccess"))
-      (success-container (material-get-color-from-scss "successContainer"))
-      (on-success-container (material-get-color-from-scss "onSuccessContainer"))
-      (term0 (material-get-color-from-scss "term0"))
-      (term1 (material-get-color-from-scss "term1"))
-      (term2 (material-get-color-from-scss "term2"))
-      (term3 (material-get-color-from-scss "term3"))
-      (term4 (material-get-color-from-scss "term4"))
-      (term5 (material-get-color-from-scss "term5"))
-      (term6 (material-get-color-from-scss "term6"))
-      (term7 (material-get-color-from-scss "term7"))
-      (term8 (material-get-color-from-scss "term8"))
-      (term9 (material-get-color-from-scss "term9"))
-      (term10 (material-get-color-from-scss "term10"))
-      (term11 (material-get-color-from-scss "term11"))
-      (term12 (material-get-color-from-scss "term12"))
-      (term13 (material-get-color-from-scss "term13"))
-      (term14 (material-get-color-from-scss "term14"))
-      (term15 (material-get-color-from-scss "term15")))
+(let* (
+      (bg "#0b0f19")
+      (err "#ff8a9e")
+      (err-container "#7d1128")
+      (inverse-on-surface "#0b0f19")
+      (inverse-primary "#2c628f")
+      (inverse-surface "#e6effa")
+      (on-background "#e6effa")
+      (on-err "#590016")
+      (on-err-container "#ffd9df")
+      (on-primary "#06243d")
+      (on-primary-container "#d6eeff")
+      (on-primary-fixed "#041b2e")
+      (on-primary-fixed-variant "#1c4f78")
+      (on-secondary "#1b2a42")
+      (on-secondary-container "#dce7fa")
+      (on-secondary-fixed "#0e1a2e")
+      (on-secondary-fixed-variant "#364a6b")
+      (on-surface "#e6effa")
+      (on-surface-variant "#b0c0d9")
+      (on-tertiary "#341b45")
+      (on-tertiary-container "#f1dcff")
+      (on-tertiary-fixed "#210d30")
+      (on-tertiary-fixed-variant "#55346e")
+      (outline-color "#6f82a6")
+      (outline-variant "#2e3a54")
+      (primary "#9bd4ff")
+      (primary-container "#123a5c")
+      (primary-fixed "#cfeaff")
+      (primary-fixed-dim "#9bd4ff")
+      (scrim "#000000")
+      (secondary "#b6c7e8")
+      (secondary-container "#2a3b59")
+      (secondary-fixed "#d8e4fa")
+      (secondary-fixed-dim "#b6c7e8")
+      (shadow "#000000")
+      (surface "#0b0f19")
+      (surface-bright "#2e3d5c")
+      (surface-container "#151d2f")
+      (surface-container-high "#1c273d")
+      (surface-container-highest "#25324d")
+      (surface-container-low "#101624")
+      (surface-container-lowest "#07090f")
+      (surface-dim "#0b0f19")
+      (surface-tint "#9bd4ff")
+      (surface-variant "#2e3a54")
+      (tertiary "#d4b3e8")
+      (tertiary-container "#432659")
+      (tertiary-fixed "#eedbff")
+      (tertiary-fixed-dim "#d4b3e8")
+      (success "#8ee3d4")
+      (on-success "#07332c")
+      (success-container "#174d44")
+      (on-success-container "#c7f7ee")
+      (term0 "#0b0f19")
+      (term1 "#e05a73")
+      (term2 "#72c9b8")
+      (term3 "#dec28b")
+      (term4 "#78b9f5")
+      (term5 "#c19ae0")
+      (term6 "#89e0f0")
+      (term7 "#d9e6f5")
+      (term8 "#485978")
+      (term9 "#ff7a93")
+      (term10 "#92e6d5")
+      (term11 "#f2daa8")
+      (term12 "#9bd4ff")
+      (term13 "#d8b8f2")
+      (term14 "#b0f0ff")
+      (term15 "#f2f8ff"))
 
   (custom-theme-set-faces
    'material

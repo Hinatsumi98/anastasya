@@ -55,13 +55,6 @@ DelegateChooser {
         }
     }
     DelegateChoice {
-        roleValue: "darkMode"
-        ActionCenterToggleButton {
-            toggleModel: DarkModeToggle {}
-            icon: "dark-theme"
-        }
-    }
-    DelegateChoice {
         roleValue: "easyEffects"
         ActionCenterToggleButton {
             toggleModel: EasyEffectsToggle {}

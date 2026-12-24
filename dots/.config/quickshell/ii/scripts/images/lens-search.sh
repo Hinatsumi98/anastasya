@@ -5,8 +5,9 @@
 # browser without the picture, because Lens ties the results to the client that uploaded.
 # So this writes a page that holds the image inline and posts it to Lens as a form when the
 # browser opens it, then deletes the page a minute later.
-# The page is on screen while the upload runs, so it is dark in dark mode and says what it is
-# doing instead of flashing white. (PNG stays: JPEG came out larger for UI screenshots.)
+# The page is on screen while the upload runs, so it matches the static dark Anastasya
+# palette and says what it is doing instead of flashing white. (PNG stays: JPEG came out
+# larger for UI screenshots.)
 set -euo pipefail
 
 img=${1:?usage: lens-search.sh <image>}
@@ -20,12 +21,11 @@ page=$(mktemp "$dir/lens-XXXXXXXX.html")
 {
     printf '%s' '<!doctype html>
 <html><head><meta charset="utf-8"><title>Google Lens</title>
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <style>
   html, body { height: 100%; margin: 0; }
   body { display: grid; place-items: center; font: 15px system-ui, sans-serif;
-         background: #fff; color: #5f6368; }
-  @media (prefers-color-scheme: dark) { body { background: #1f1f1f; color: #9aa0a6; } }
+         background: #0b0f19; color: #b6c7e8; }
   form { display: none; }
 </style></head>
 <body>

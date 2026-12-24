@@ -97,8 +97,9 @@ cp dots/.local/share/color-schemes/AnastasyaCryo.colors ~/.local/share/color-sch
 
 ## What's Included & Recent Changes
 
-* **Hyprland (Lua) & Matugen**
-  * Dual-tone Cryo-to-amethyst active borders in Hyprland 0.55+ Lua table syntax (`{ colors = { "rgba(9bd4ffcc)", "rgba(c19ae0aa)" }, angle = 45 }`) across `dots/.config/hypr/hyprland/colors.lua`, `general.lua`, and `matugen/templates/hyprland/colors.lua`, resolving `general.col.active_border` errors and `pin = true` rules.
+* **Hyprland (Lua) & Static Cryo Theming**
+  * Dual-tone Cryo-to-amethyst active borders in Hyprland 0.55+ Lua table syntax (`{ colors = { "rgba(9bd4ffcc)", "rgba(c19ae0aa)" }, angle = 45 }`) across `dots/.config/hypr/hyprland/colors.lua` and `general.lua`, resolving `general.col.active_border` errors and `pin = true` rules.
+  * Anastasya theming is fully static: no dynamic color generation, generated theme files, or runtime palette swizzling. The Cryo palette in `Appearance.qml`, terminals, KDE, GTK, Firefox/NightTab and the shell stays consistent regardless of wallpaper.
   * Centered and blur-enabled (`no_blur = false`) rules in `dots/.config/hypr/hyprland/rules.lua` for `Anastasya Settings`, `.*Welcome`, Dolphin (`org.kde.dolphin` at `0.94 0.88` opacity), and terminals (`kitty`, `foot`, `org.kde.konsole`).
 * **Quickshell (`ii`) & Settings Overhaul**
   * Material 3 and ANSI 16 Cryo palette in `dots/.config/quickshell/ii/modules/common/Appearance.qml` with translucent Glacial Cryo `colLayer0Border` across bars, sidebars, dock, OSD, and popups.
@@ -107,7 +108,7 @@ cp dots/.local/share/color-schemes/AnastasyaCryo.colors ~/.local/share/color-sch
 * **Terminals, Shell & Fastfetch**
   * Added `dots/.config/fastfetch/config.jsonc` and a 1024×1024 portrait at `dots/.config/fastfetch/anastasya.png`.
   * Per-terminal `fastfetch` wrapper in `dots/.config/fish/config.fish` (`kitty-direct` for Kitty, `kitty` for Konsole, `sixel` for Foot) inside `fish_greeting`.
-  * Updated `dots/.config/foot/foot.ini` (`[colors]` → `[colors-dark]`) and synced Cryo schemes for `kitty`, `konsole` (`Anastasya.colorscheme`), `scheme-base.json`, and `starship.toml`.
+  * Updated `dots/.config/foot/foot.ini` (`[colors]` → `[colors-dark]`) and synced Cryo schemes for `kitty`, `foot`, `konsole` (`Anastasya.colorscheme`), and `starship.toml`.
 * **Spicetify & Kate**
   * Added `dots/.config/spicetify/Themes/Anastasya/` (`color.ini`, `user.css`) with installer `backup apply` / `apply` hooks.
   * Added `dots/.local/share/org.kde.syntax-highlighting/themes/anastasya-cryo.theme`, `dots/.config/kate/katerc`, and `spicetify-cli` / `kate` checks in `sdata/dist-arch/install-deps.sh`.
@@ -115,7 +116,7 @@ cp dots/.local/share/color-schemes/AnastasyaCryo.colors ~/.local/share/color-sch
   * Added `dots-extra/firefox/chrome/userChrome.css`, `userContent.css`, `dots-extra/firefox/nighttab/anastasya-cryo.json`, and `sdata/subcmd-install/install-nighttab.sh` (hooked into `3.files.sh`).
   * Added `firefox` to `sdata/dist-arch/install-deps.sh` and `install_anastasya_firefox_theme()` in `3.files.sh` with profile detection for `~/.config/mozilla/firefox` and `~/.mozilla/firefox` plus `toolkit.legacyUserProfileCustomizations.stylesheets`.
 * **Dolphin & KDE / Qt**
-  * Added `dots/.local/share/color-schemes/AnastasyaCryo.colors`, pinned `ColorScheme=AnastasyaCryo` in `dots/.config/dolphinrc`, and updated `dots/.config/darklyrc` and `dots/.config/kde-material-you-colors/config.conf` (`Fidelity`).
+  * Added `dots/.local/share/color-schemes/AnastasyaCryo.colors`, pinned `ColorScheme=AnastasyaCryo` in `dots/.config/dolphinrc` and `dots/.config/kdeglobals`, and updated `dots/.config/darklyrc`.
 * **4K Wallpapers & Lockscreens**
   * Bundled `default_wallpaper.png` and `anastasya_aurora_4k.png` (3840×2160) under `dots/.config/quickshell/ii/assets/images/`, and themed `hyprlock.conf` / `colors.conf` and `dots-extra/swaylock/config`.
 * **Branding & Repo Cleanup**

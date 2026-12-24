@@ -33,7 +33,7 @@ Tips:
 
 ## illogical-impulse-basic
 - `bc`
-  - Used in `quickshell/ii/scripts/colors/switchwall.sh` for example.
+  - Used in install scripts and Quickshell config.
 - `coreutils`
   - Too many executables involved, not sure where been used.
 - `cliphist`
@@ -63,7 +63,7 @@ Tips:
   - Used in kdeglobals config.
 - `breeze-plus`
   - [source](https://github.com/mjkim0727/breeze-plus)
-  - Used in kde-material-you-colors config.
+  - Used in Qt/Kvantum config.
 - `darkly-bin`
   - `darkly` is supposed to be set as the theme for Qt apps, just have not figured out how to properly set it yet.
 - `eza`
@@ -74,11 +74,9 @@ Tips:
   - Basic component which is nearly a must.
 - `kitty`
   - Used in fuzzel, Hyprland, kdeglobals and Quickshell config; kitty config is also included as dots.
-- `matugen-bin`
-  - Used in Quickshell.
 - `otf-space-grotesk`
   - [source](https://events.ccc.de/congress/2024/infos/styleguide.html)
-  - Used in Quickshell and matugen config.
+  - Used in Quickshell config.
 - `starship`
   - Used in Fish config.
 - `ttf-jetbrains-mono-nerd`
@@ -86,13 +84,13 @@ Tips:
   - Used in foot, kdeglobals, kitty, qt5ct, qt6ct and Quickshell config.
 - `ttf-material-symbols-variable-git`
   - Font name: `Material Symbols Rounded`, `Material Symbols Outlined`
-  - Used in Hyprland, matugen, Quickshell and wlogout config.
+  - Used in Hyprland, Quickshell and wlogout config.
 - `ttf-readex-pro`
   - Font name: `Readex Pro`
   - Used in Quickshell config.
 - `ttf-rubik-vf`
   - Font name: `Rubik`, `Rubik Light`
-  - Used in Hyprland, kdeglobals, matugen, qt5ct, qt6ct and Quickshell config.
+  - Used in Hyprland, kdeglobals, qt5ct, qt6ct and Quickshell config.
 - `ttf-twemoji`
   - Not explicitly used, but it may help as fallback for displaying emoji characters.
 
@@ -175,7 +173,7 @@ Tips:
   - Used in Hyprland and Quickshell config; its config is also included.
 - `glib2`
   - Provides executable `gsettings`
-  - Used in install script, also in matugen and quickshell config.
+  - Used in install script, also in Quickshell config.
 - `imagemagick`
   - Provides executable: `magick`
   - Used in Quickshell config.

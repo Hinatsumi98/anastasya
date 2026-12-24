@@ -14,7 +14,6 @@ depends=(
   fish
   fontconfig
   kitty
-  matugen
   otf-space-grotesk
   starship
   ttf-jetbrains-mono-nerd

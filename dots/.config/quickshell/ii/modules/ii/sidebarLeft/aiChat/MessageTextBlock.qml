@@ -183,9 +183,9 @@ ColumnLayout {
 
             // Rectangle {
             //     anchors.fill: parent
-            //     color: "#22786378"
+            //     color: "#228ee3d4"
             //     border.width: 1
-            //     border.color: "#7E7E7E"
+            //     border.color: "#8ee3d4"
             // }
         }
     }
