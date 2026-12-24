@@ -6,8 +6,8 @@
 # This file is provided for any distros, mainly non-Arch(based) distros.
 
 install-Rubik(){
-  x mkdir -p $REPO_ROOT/cache/Rubik
-  x cd $REPO_ROOT/cache/Rubik
+  x mkdir -p "${REPO_ROOT}/cache/Rubik"
+  x cd "${REPO_ROOT}/cache/Rubik"
   try git init -b main
   try git remote add origin https://github.com/googlefonts/rubik.git
   x git pull origin main && git submodule update --init --recursive
@@ -16,12 +16,12 @@ install-Rubik(){
 	x sudo mkdir -p /usr/local/share/licenses/ttf-rubik/
 	x sudo cp OFL.txt /usr/local/share/licenses/ttf-rubik/LICENSE
   x fc-cache -fv
-  x cd $REPO_ROOT
+  x cd "${REPO_ROOT}"
 }
 
 install-Gabarito(){
-  x mkdir -p $REPO_ROOT/cache/Gabarito
-  x cd $REPO_ROOT/cache/Gabarito
+  x mkdir -p "${REPO_ROOT}/cache/Gabarito"
+  x cd "${REPO_ROOT}/cache/Gabarito"
   try git init -b main
   try git remote add origin https://github.com/naipefoundry/gabarito.git
   x git pull origin main && git submodule update --init --recursive
@@ -30,12 +30,12 @@ install-Gabarito(){
 	x sudo mkdir -p /usr/local/share/licenses/ttf-gabarito/
 	x sudo cp OFL.txt /usr/local/share/licenses/ttf-gabarito/LICENSE
   x fc-cache -fv
-  x cd $REPO_ROOT
+  x cd "${REPO_ROOT}"
 }
 
 install-bibata(){
-  x mkdir -p $REPO_ROOT/cache/bibata-cursor
-  x cd $REPO_ROOT/cache/bibata-cursor
+  x mkdir -p "${REPO_ROOT}/cache/bibata-cursor"
+  x cd "${REPO_ROOT}/cache/bibata-cursor"
   name="Bibata-Modern-Classic"
   file="$name.tar.xz"
   try rm $file
@@ -43,12 +43,12 @@ install-bibata(){
   tar -xf $file
   x sudo mkdir -p /usr/local/share/icons
   x sudo cp -r $name /usr/local/share/icons
-  x cd $REPO_ROOT
+  x cd "${REPO_ROOT}"
 }
 
 install-MicroTeX(){
-  x mkdir -p $REPO_ROOT/cache/MicroTeX
-  x cd $REPO_ROOT/cache/MicroTeX
+  x mkdir -p "${REPO_ROOT}/cache/MicroTeX"
+  x cd "${REPO_ROOT}/cache/MicroTeX"
   try git init -b master
   try git remote add origin https://github.com/NanoMichael/MicroTeX.git
   x git pull origin master && git submodule update --init --recursive
@@ -59,7 +59,7 @@ install-MicroTeX(){
 	x sudo mkdir -p /opt/MicroTeX
   x sudo cp ./LaTeX /opt/MicroTeX/
   x sudo cp -r ./res /opt/MicroTeX/
-  x cd $REPO_ROOT
+  x cd "${REPO_ROOT}"
 }
 
 install-uv(){
@@ -68,17 +68,19 @@ install-uv(){
 
 install-python-packages(){
   UV_NO_MODIFY_PATH=1
-  ILLOGICAL_IMPULSE_VIRTUAL_ENV=$XDG_STATE_HOME/quickshell/.venv
-  x mkdir -p $(eval echo $ILLOGICAL_IMPULSE_VIRTUAL_ENV)
+  ILLOGICAL_IMPULSE_VIRTUAL_ENV="${XDG_STATE_HOME}/quickshell/.venv"
+  local venv_path
+  venv_path="$(eval echo "$ILLOGICAL_IMPULSE_VIRTUAL_ENV")"
+  x mkdir -p "$venv_path"
   # we need python 3.12 https://github.com/python-pillow/Pillow/issues/8089
-  try uv venv --prompt .venv $(eval echo $ILLOGICAL_IMPULSE_VIRTUAL_ENV) -p 3.12
-  x source $(eval echo $ILLOGICAL_IMPULSE_VIRTUAL_ENV)/bin/activate
+  try uv venv --prompt .venv "$venv_path" -p 3.12
+  x source "$venv_path/bin/activate"
   # `uv pip sync` also removes packages that are no longer listed in requirements.txt
   # (such as the old dynamic-theme Python dependencies).
   if [[ "$INSTALL_VIA_NIX" = true ]]; then
-    x nix-shell ${REPO_ROOT}/sdata/uv/shell.nix --run "uv pip sync ${REPO_ROOT}/sdata/uv/requirements.txt"
+    x nix-shell "${REPO_ROOT}/sdata/uv/shell.nix" --run "uv pip sync \"${REPO_ROOT}/sdata/uv/requirements.txt\""
   else
-    x uv pip sync ${REPO_ROOT}/sdata/uv/requirements.txt
+    x uv pip sync "${REPO_ROOT}/sdata/uv/requirements.txt"
   fi
   x deactivate
 }

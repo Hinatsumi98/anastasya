@@ -15,9 +15,9 @@ function install_nix(){
   # https://github.com/NixOS/experimental-nix-installer
   local cmd=nix
 
-  x mkdir -p ${REPO_ROOT}/cache
-  x curl -JLo ${REPO_ROOT}/cache/nix-installer https://artifacts.nixos.org/experimental-installer
-  x sh ${REPO_ROOT}/cache/nix-installer install
+  x mkdir -p "${REPO_ROOT}/cache"
+  x curl -JLo "${REPO_ROOT}/cache/nix-installer" https://artifacts.nixos.org/experimental-installer
+  x sh "${REPO_ROOT}/cache/nix-installer" install
   try source '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
 
   command -v $cmd && return
@@ -52,12 +52,12 @@ function hm_deps(){
   SETUP_USERNAME_NIXFILE="${SETUP_HM_DIR}/username.nix"
   echo "\"$(whoami)\"" > "${SETUP_USERNAME_NIXFILE}"
   x git add "${SETUP_USERNAME_NIXFILE}"
-  cd $SETUP_HM_DIR
+  cd "$SETUP_HM_DIR"
   x home-manager switch --flake .#illogical_impulse \
     --extra-experimental-features nix-command \
     --extra-experimental-features flakes
   x sudo /nix/store/*-non-nixos-gpu/bin/non-nixos-gpu-setup
-  cd $REPO_ROOT
+  cd "$REPO_ROOT"
   x git rm -f "${SETUP_USERNAME_NIXFILE}"
 }
 

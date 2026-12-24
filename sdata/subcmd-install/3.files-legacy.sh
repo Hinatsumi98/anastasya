@@ -51,7 +51,7 @@ case "${SKIP_FONTCONFIG}" in
   *)
     case "$FONTSET_DIR_NAME" in
       "") install_dir__sync dots/.config/fontconfig "$XDG_CONFIG_HOME"/fontconfig ;;
-      *) install_dir__sync dots-extra/fontsets/$FONTSET_DIR_NAME "$XDG_CONFIG_HOME"/fontconfig ;;
+      *) install_dir__sync "dots-extra/fontsets/$FONTSET_DIR_NAME" "$XDG_CONFIG_HOME"/fontconfig ;;
     esac;;
 esac
 
@@ -82,7 +82,7 @@ case "${SKIP_HYPRLAND}" in
       fi
     done
     if [ "$OS_GROUP_ID" = "fedora" ];then
-      v bash -c "printf \"# For fedora to setup polkit\nexec-once = /usr/libexec/kf6/polkit-kde-authentication-agent-1\n\" >> ${XDG_CONFIG_HOME}/hypr/hyprland/execs.conf"
+      v bash -c "printf \"# For fedora to setup polkit\nexec-once = /usr/libexec/kf6/polkit-kde-authentication-agent-1\n\" >> \"${XDG_CONFIG_HOME}/hypr/hyprland/execs.conf\""
     fi
 
     install_dir__ignore_existing "dots/.config/hypr/custom" "${XDG_CONFIG_HOME}/hypr/custom"

@@ -8,7 +8,7 @@ install-yay(){
   x makepkg -o
   x makepkg -se
   x makepkg -i --noconfirm
-  x cd ${REPO_ROOT}
+  x cd "${REPO_ROOT}"
   rm -rf /tmp/buildyay
 }
 
@@ -75,7 +75,7 @@ install-local-pkgbuild() {
   local location=$1
   local installflags=$2
 
-  x pushd $location
+  x pushd "$location"
 
   source ./PKGBUILD
   x yay -S --sudoloop $installflags --asdeps "${depends[@]}"

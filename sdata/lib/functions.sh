@@ -355,8 +355,9 @@ function backup_clashing_targets(){
 
   # Find clash dirs/files, save as clash_list
   local clash_list=()
-  local source_list=($(ls -A "$source_dir"))
-  local target_list=($(ls -A "$target_dir"))
+  local -a source_list target_list
+  mapfile -t source_list < <(ls -A "$source_dir")
+  mapfile -t target_list < <(ls -A "$target_dir")
   local -A target_map
   for i in "${target_list[@]}"; do
     target_map["$i"]=1
@@ -385,7 +386,7 @@ function backup_clashing_targets(){
   done
   args_includes+=(--exclude='*')
 
-  x mkdir -p $backup_dir
+  x mkdir -p "$backup_dir"
   x rsync -av --progress "${args_includes[@]}" "$target_dir/" "$backup_dir/"
 }
 
